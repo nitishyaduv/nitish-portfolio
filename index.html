@@ -1,850 +1,3232 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nitish Kumar Yadav Portfolio</title>
-<meta name="description" content="Nitish Kumar Yadav is an aspiring Data Analyst skilled in Excel, SQL, Power BI and Python. BCA 2025, based in Gurugram, India.">
-<meta property="og:title" content="Nitish Kumar Yadav | Aspiring Data Analyst">
-<meta property="og:description" content="Turning data into meaningful insights with Excel, SQL, Power BI and Python.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
-<style>
-/* Layout: sticky top bar, one-column editorial flow with a two-column hero (headline left, demo dashboard card right).
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Nitish Kumar Yadav Portfolio</title>
+    <meta
+      name="description"
+      content="Nitish Kumar Yadav is a Data Analyst skilled in Excel, SQL, Power BI and Python. BCA 2025, based in Gurugram, India."
+    />
+    <meta
+      property="og:title"
+      content="Nitish Kumar Yadav | Data Analyst"
+    />
+    <meta
+      property="og:description"
+      content="Turning data into meaningful insights with Excel, SQL, Power BI and Python."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    />
+    <style>
+      /* Layout: sticky top bar, one-column editorial flow with a two-column hero (headline left, demo dashboard card right).
    Palette follows the brief: deep navy surfaces, teal primary accent, blue secondary accent. */
-:root{
-  --bg:#0B1220; --bg2:#111B2E; --card:#162238; --fg:#F8FAFC; --muted:#94A3B8;
-  --teal:#2DD4BF; --blue:#38BDF8; --c3:#A78BFA; --c4:#FBBF24;
-  --line:rgba(148,163,184,.2); --on-accent:#06201C; --shadow:0 10px 30px rgba(0,0,0,.28);
-  --font-display:'Manrope','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:dark;
+      :root {
+        --bg: #0b1220;
+        --bg2: #111b2e;
+        --card: #162238;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --teal: #2dd4bf;
+        --blue: #38bdf8;
+        --c3: #a78bfa;
+        --c4: #fbbf24;
+        --line: rgba(148, 163, 184, 0.2);
+        --on-accent: #06201c;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+        --font-display:
+          "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f6f9fc;
+          --bg2: #eaf0f7;
+          --card: #ffffff;
+          --fg: #0b1220;
+          --muted: #475569;
+          --teal: #0f766e;
+          --blue: #0369a1;
+          --c3: #6d28d9;
+          --c4: #b45309;
+          --line: rgba(11, 18, 32, 0.14);
+          --on-accent: #ffffff;
+          --shadow: 0 10px 30px rgba(11, 18, 32, 0.08);
+          color-scheme: light;
+        }
+      }
+      :root[data-theme="light"] {
+        --bg: #f6f9fc;
+        --bg2: #eaf0f7;
+        --card: #ffffff;
+        --fg: #0b1220;
+        --muted: #475569;
+        --teal: #0f766e;
+        --blue: #0369a1;
+        --c3: #6d28d9;
+        --c4: #b45309;
+        --line: rgba(11, 18, 32, 0.14);
+        --on-accent: #ffffff;
+        --shadow: 0 10px 30px rgba(11, 18, 32, 0.08);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        text-wrap-mode: wrap;
+
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        z-index: 60;
+        background: var(--bg);
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        line-height: 1.12;
+        margin: 0;
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .sec {
+        padding-block: clamp(56px, 8vw, 96px);
+      }
+      .alt {
+        background: var(--bg2);
+      }
+      .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .sec-head {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 40px;
+        max-width: 680px;
+      }
+      .sec-head h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .sec-head p {
+        color: var(--muted);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--fg);
+        background: transparent;
+        white-space: nowrap;
+      }
+      .badge.teal {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .badge.warn {
+        border-color: var(--c4);
+        color: var(--c4);
+        font-size: 12px;
+      }
+      .demo-tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--c4);
+        border: 1px dashed var(--c4);
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+
+      /* Header */
+      .topbar {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        transition: background 0.3s;
+      }
+      .topbar .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 64px;
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.01em;
+      }
+      .brand b {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--teal);
+        color: var(--on-accent);
+        font-size: 0.85rem;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav a {
+        position: relative;
+        text-decoration: none;
+        font-size: 0.9rem;
+        color: var(--muted);
+        padding: 8px 10px;
+        transition: color 0.2s;
+      }
+      .nav a::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 2px;
+        height: 2px;
+        background: var(--teal);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s;
+      }
+      .nav a:hover,
+      .nav a.active {
+        color: var(--fg);
+      }
+      .nav a:hover::after,
+      .nav a.active::after {
+        transform: scaleX(1);
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .iconbtn {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--fg);
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .iconbtn:hover {
+        border-color: var(--teal);
+      }
+      .iconbtn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .menu-btn {
+        display: none;
+      }
+      .progress {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 2px;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: linear-gradient(90deg, var(--teal), var(--blue));
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font: 600 0.95rem var(--font-body);
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--fg);
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .btn:hover {
+        border-color: var(--teal);
+      }
+      .btn.primary {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--on-accent);
+      }
+      .btn.primary:hover {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .btn.sm {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+      }
+      .btn[aria-disabled="true"] {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding-block: clamp(48px, 8vw, 104px);
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .hero-bg path {
+        fill: none;
+        stroke-width: 1.5;
+        stroke-dasharray: 6 10;
+        animation: drift 24s linear infinite;
+      }
+      .hero-bg path:nth-child(2) {
+        animation-duration: 34s;
+        animation-direction: reverse;
+      }
+      @keyframes drift {
+        to {
+          stroke-dashoffset: -400;
+        }
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hero-grid > * {
+        min-width: 0;
+      }
+      .hero h1 {
+        font-size: clamp(2.3rem, 6.4vw, 4.6rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--teal);
+      }
+      .hero .name {
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .hero .lead {
+        color: var(--muted);
+        font-size: 1.1rem;
+        max-width: 560px;
+        margin-top: 20px;
+      }
+      .rotor {
+        margin-top: 14px;
+        font-weight: 600;
+        color: var(--fg);
+      }
+      .rotor span {
+        display: inline-block;
+        color: var(--blue);
+        min-width: 5.5em;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .rotor span.out {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+      .socials {
+        display: flex;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .socials a,
+      .socials span {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--fg);
+        text-decoration: none;
+        transition: border-color 0.2s;
+      }
+      .socials a:hover {
+        border-color: var(--teal);
+      }
+      .socials span {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .socials svg {
+        width: 18px;
+        height: 18px;
+      }
+      .solve {
+        padding: 22px;
+        display: grid;
+        gap: 14px;
+      }
+      .solve h3 {
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .solve ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .solve li {
+        display: flex;
+        gap: 10px;
+      }
+      .solve li::before {
+        content: "";
+        flex: none;
+        width: 6px;
+        height: 6px;
+        margin-top: 0.62em;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+      .spark {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* About */
+      .about {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+      }
+      .about > * {
+        min-width: 0;
+      }
+      .about p + p {
+        margin-top: 16px;
+      }
+      .about p {
+        color: var(--muted);
+      }
+      .facts {
+        padding: 24px;
+        display: grid;
+        gap: 16px;
+        align-content: start;
+      }
+      .facts div {
+        display: grid;
+        gap: 2px;
+      }
+      .facts dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .facts dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .facts dl {
+        margin: 0;
+        display: grid;
+        gap: 16px;
+      }
+      .traits {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .trait {
+        padding: 20px;
+      }
+      .trait h3 {
+        font-size: 1.02rem;
+        margin-bottom: 6px;
+      }
+      .trait p {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      /* Skills */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+      .chip {
+        font: 500 0.88rem var(--font-body);
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .chip:hover {
+        color: var(--fg);
+        border-color: var(--teal);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--on-accent);
+      }
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+      }
+      .skill-card {
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
+      }
+      .skill-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--teal);
+      }
+      .skill-card header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .skill-ico {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--bg2);
+        color: var(--teal);
+      }
+      .skill-ico svg {
+        width: 20px;
+        height: 20px;
+      }
+      .skill-card h3 {
+        font-size: 1.05rem;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tip {
+        position: relative;
+        cursor: default;
+      }
+      .tip::after {
+        content: attr(data-tip);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 8px);
+        transform: translateX(-50%) translateY(4px);
+        width: max-content;
+        max-width: 220px;
+        white-space: normal;
+        text-align: left;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--fg);
+        color: var(--bg);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        z-index: 5;
+      }
+      .tip:hover::after,
+      .tip:focus-visible::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Projects */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .proj {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
+      }
+      .proj:hover {
+        transform: translateY(-4px);
+        border-color: var(--teal);
+      }
+      .thumb {
+        aspect-ratio: 16/8;
+        max-width: 100%;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .thumb svg {
+        width: 100%;
+        height: 100%;
+      }
+      .thumb .badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--card);
+      }
+      .proj-body {
+        padding: 22px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+      .proj-body h3 {
+        font-size: 1.15rem;
+      }
+      .proj-body p {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+      .proj-body .btn {
+        justify-self: start;
+        margin-top: 4px;
+      }
+      .empty {
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 24px;
+        padding: 16px 18px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Showcase */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .controls label {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: var(--fg);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      select {
+        width: auto;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .kpi {
+        padding: 18px;
+      }
+      .kpi small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+      }
+      .kpi strong {
+        font-family: var(--font-display);
+        font-size: 1.7rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .chart {
+        padding: 20px;
+        min-width: 0;
+      }
+      .chart.wide {
+        grid-column: 1/-1;
+      }
+      .chart h3 {
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .chart svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .ax {
+        fill: var(--muted);
+        font-size: 11px;
+        font-family: var(--font-body);
+      }
+      .grid-l {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+      .bar {
+        fill: var(--teal);
+        transition:
+          fill 0.2s,
+          opacity 0.2s;
+        cursor: pointer;
+      }
+      .bar:hover,
+      .bar:focus-visible {
+        fill: var(--blue);
+      }
+      .line-p {
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw 1.2s ease forwards;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .dot {
+        fill: var(--card);
+        stroke: var(--blue);
+        stroke-width: 2;
+        cursor: pointer;
+      }
+      .seg {
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .seg:hover {
+        opacity: 0.8;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+        vertical-align: -1px;
+      }
+      .skel {
+        height: 220px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--bg2), var(--line), var(--bg2));
+        background-size: 200% 100%;
+        animation: shimmer 1.2s infinite;
+      }
+      @keyframes shimmer {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      .tt {
+        position: fixed;
+        z-index: 90;
+        pointer-events: none;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        background: var(--fg);
+        color: var(--bg);
+        opacity: 0;
+        transition: opacity 0.12s;
+        white-space: nowrap;
+      }
+
+      /* Workflow */
+      .flow {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 10px;
+        counter-reset: s;
+      }
+      .flow::before {
+        content: "";
+        position: absolute;
+        top: 27px;
+        left: 6%;
+        right: 6%;
+        border-top: 2px dashed var(--line);
+      }
+      .flow::after {
+        content: "";
+        position: absolute;
+        top: 26px;
+        left: 6%;
+        width: 12px;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--teal);
+        animation: travel 5s linear infinite;
+      }
+      @keyframes travel {
+        from {
+          left: 6%;
+          opacity: 1;
+        }
+        to {
+          left: calc(94% - 12px);
+          opacity: 0.2;
+        }
+      }
+      .step {
+        position: relative;
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        text-align: center;
+        padding: 0;
+      }
+      .step .node {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--card);
+        border: 2px solid var(--line);
+        color: var(--muted);
+        transition: all 0.25s;
+        position: relative;
+        z-index: 1;
+      }
+      .step .node svg {
+        width: 22px;
+        height: 22px;
+      }
+      .step span {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .step:hover .node,
+      .step[aria-selected="true"] .node {
+        border-color: var(--teal);
+        color: var(--teal);
+        transform: translateY(-3px);
+      }
+      .step[aria-selected="true"] span {
+        color: var(--fg);
+      }
+      .flow-detail {
+        margin-top: 32px;
+        padding: 24px;
+        display: grid;
+        gap: 8px;
+      }
+      .flow-detail h3 {
+        font-size: 1.15rem;
+      }
+      .flow-detail p {
+        color: var(--muted);
+        max-width: 720px;
+      }
+
+      /* Education */
+      .edu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 18px;
+        
+      }
+      .edu .card {
+        padding: 24px;
+        display: grid;
+        gap: 3px;
+        align-content: start;
+        
+      }
+      .edu h3 {
+        font-size: 1rem;
+        
+      }
+      .edu .when {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+        text-wrap-mode: wrap;
+      }
+      .edu p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .bl {
+        margin: 4px 0 0;
+        padding-left: 2px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: grid;
+        gap: 6px;
+      }
+      .sub-h {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        margin: 40px 0 16px;
+      }
+
+      /* Resume + Contact */
+      .resume {
+        padding: 32px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+      .resume > * {
+        min-width: 0;
+      }
+      .doc-ico {
+        width: 64px;
+        height: 84px;
+        border-radius: 8px;
+        border: 2px dashed var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+      .doc-ico svg {
+        width: 26px;
+        height: 26px;
+      }
+      .resume h3 {
+        font-size: 1.25rem;
+        margin-bottom: 6px;
+      }
+      .resume p {
+        color: var(--muted);
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+      }
+      .contact > * {
+        min-width: 0;
+      }
+      .c-list {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      .c-item {
+        padding: 16px 18px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .c-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .c-item span.v {
+        word-break: break-all;
+        font-weight: 500;
+      }
+      form.card {
+        padding: 24px;
+        display: grid;
+        gap: 16px;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+      .field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .field .err {
+        color: #f87171;
+        font-size: 0.8rem;
+        min-height: 1em;
+      }
+      :root[data-theme="light"] .field .err {
+        color: #b91c1c;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) .field .err {
+          color: #b91c1c;
+        }
+      }
+      input[aria-invalid="true"],
+      textarea[aria-invalid="true"] {
+        border-color: #f87171;
+      }
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+      .status {
+        padding: 14px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        display: none;
+        gap: 10px;
+      }
+      .status.show {
+        display: grid;
+      }
+      .status.ok {
+        border-color: var(--teal);
+      }
+      .status.bad {
+        border-color: #f87171;
+      }
+      .status pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font: inherit;
+        font-size: 0.85rem;
+        color: var(--muted);
+        max-height: 160px;
+        overflow: auto;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--line);
+        padding-block: 40px;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .foot nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+      .foot nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .foot nav a:hover {
+        color: var(--fg);
+      }
+      .copy {
+        width: 90%;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      /* Modal */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(5, 10, 20, 0.7);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        overflow-y: auto;
+        padding: max(16px, env(safe-area-inset-top, 0px))
+          max(16px, env(safe-area-inset-right, 0px))
+          max(16px, env(safe-area-inset-bottom, 0px))
+          max(16px, env(safe-area-inset-left, 0px));
+      }
+      .overlay.open {
+        display: flex;
+      }
+      .modal {
+        width: 100%;
+        max-width: 780px;
+        margin: 24px 0;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        animation: pop 0.25s ease;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0.4;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 24px 24px 0;
+      }
+      .modal header h2 {
+        font-size: 1.6rem;
+        font-weight: 800;
+      }
+      .modal .body {
+        padding: 20px 24px 28px;
+        display: grid;
+        gap: 22px;
+      }
+      .modal section {
+        display: grid;
+        gap: 8px;
+      }
+      .modal h3 {
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .modal section p {
+        color: var(--muted);
+      }
+      .todo {
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .shot {
+        aspect-ratio: 16/7;
+        max-width: 100%;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+        padding: 12px;
+      }
+
+      #toTop {
+        position: fixed;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+        transform: translateY(8px);
+        background: var(--card);
+      }
+      #toTop.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+      .rv {
+        transform: translateY(14px);
+        transition: transform 0.6s ease;
+      }
+      .rv.in {
+        transform: none;
+      }
+
+      @media (max-width: 500px) {
+.logoName{
+  display: none;
+        overflow-x: hidden;
+
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#F6F9FC; --bg2:#EAF0F7; --card:#FFFFFF; --fg:#0B1220; --muted:#475569;
-    --teal:#0F766E; --blue:#0369A1; --c3:#6D28D9; --c4:#B45309;
-    --line:rgba(11,18,32,.14); --on-accent:#FFFFFF; --shadow:0 10px 30px rgba(11,18,32,.08);
-    color-scheme:light;
-  }
-}
-:root[data-theme="light"]{
-  --bg:#F6F9FC; --bg2:#EAF0F7; --card:#FFFFFF; --fg:#0B1220; --muted:#475569;
-  --teal:#0F766E; --blue:#0369A1; --c3:#6D28D9; --c4:#B45309;
-  --line:rgba(11,18,32,.14); --on-accent:#FFFFFF; --shadow:0 10px 30px rgba(11,18,32,.08);
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;transition:background .3s,color .3s;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-h1,h2,h3,h4{font-family:var(--font-display);line-height:1.12;margin:0;text-wrap:balance}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sec{padding-block:clamp(56px,8vw,96px)}
-.alt{background:var(--bg2)}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px}
-.sec-head{display:grid;gap:12px;margin-bottom:40px;max-width:680px}
-.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em}
-.sec-head p{color:var(--muted)}
-.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:transparent;white-space:nowrap}
-.badge.teal{border-color:var(--teal);color:var(--teal)}
-.badge.warn{border-color:var(--c4);color:var(--c4)}
-.demo-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--c4);border:1px dashed var(--c4);padding:2px 8px;border-radius:6px}
-
-/* Header */
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{font-family:var(--font-display);font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
-.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--teal);color:var(--on-accent);font-size:.85rem}
-.nav{display:flex;align-items:center;gap:4px}
-.nav a{position:relative;text-decoration:none;font-size:.9rem;color:var(--muted);padding:8px 10px;transition:color .2s}
-.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.nav a:hover,.nav a.active{color:var(--fg)}
-.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
-.tools{display:flex;align-items:center;gap:8px}
-.iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s}
-.iconbtn:hover{border-color:var(--teal)}
-.iconbtn svg{width:18px;height:18px}
-.menu-btn{display:none}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--teal),var(--blue))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem var(--font-body);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
-.btn:hover{border-color:var(--teal)}
-.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
-.btn.primary:hover{background:var(--blue);border-color:var(--blue)}
-.btn.sm{padding:8px 14px;font-size:.85rem}
-.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
-.btn svg{width:16px;height:16px}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(48px,8vw,104px)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
-.hero-bg path{fill:none;stroke-width:1.5;stroke-dasharray:6 10;animation:drift 24s linear infinite}
-.hero-bg path:nth-child(2){animation-duration:34s;animation-direction:reverse}
-@keyframes drift{to{stroke-dashoffset:-400}}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero-grid>*{min-width:0}
-.hero h1{font-size:clamp(2.3rem,6.4vw,4.6rem);font-weight:800;letter-spacing:-.035em}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero .name{font-weight:600;font-size:1.05rem;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.hero .lead{color:var(--muted);font-size:1.1rem;max-width:560px;margin-top:20px}
-.rotor{margin-top:14px;font-weight:600;color:var(--fg)}
-.rotor span{display:inline-block;color:var(--blue);min-width:5.5em;transition:opacity .3s,transform .3s}
-.rotor span.out{opacity:0;transform:translateY(6px)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.socials{display:flex;gap:10px;margin-top:24px}
-.socials a,.socials span{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;transition:border-color .2s}
-.socials a:hover{border-color:var(--teal)}
-.socials span{opacity:.45;cursor:not-allowed}
-.socials svg{width:18px;height:18px}
-.solve{padding:22px;display:grid;gap:14px}
-.solve h3{font-size:1rem;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.solve ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.95rem}
-.solve li{display:flex;gap:10px}
-.solve li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--teal)}
-.spark{width:100%;height:auto;display:block}
-
-/* About */
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
-.about>*{min-width:0}
-.about p+p{margin-top:16px}
-.about p{color:var(--muted)}
-.facts{padding:24px;display:grid;gap:16px;align-content:start}
-.facts div{display:grid;gap:2px}
-.facts dt{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:0;font-weight:600}
-.facts dl{margin:0;display:grid;gap:16px}
-.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
-.trait{padding:20px}
-.trait h3{font-size:1.02rem;margin-bottom:6px}
-.trait p{color:var(--muted);font-size:.93rem}
-
-/* Skills */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chip{font:500 .88rem var(--font-body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
-.chip:hover{color:var(--fg);border-color:var(--teal)}
-.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-accent)}
-.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.skill-card{padding:22px;display:grid;gap:16px;align-content:start;transition:transform .25s,border-color .25s}
-.skill-card:hover{transform:translateY(-4px);border-color:var(--teal)}
-.skill-card header{display:flex;align-items:center;gap:12px}
-.skill-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--teal)}
-.skill-ico svg{width:20px;height:20px}
-.skill-card h3{font-size:1.05rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tip{position:relative;cursor:default}
-.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:220px;white-space:normal;text-align:left;font-size:.78rem;line-height:1.4;padding:8px 10px;border-radius:8px;background:var(--fg);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
-.tip:hover::after,.tip:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* Projects */
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.proj{display:grid;grid-template-rows:auto 1fr;overflow:hidden;transition:transform .25s,border-color .25s}
-.proj:hover{transform:translateY(-4px);border-color:var(--teal)}
-.thumb{aspect-ratio:16/8;max-width:100%;background:var(--bg2);border-bottom:1px solid var(--line);display:grid;place-items:center;position:relative}
-.thumb svg{width:100%;height:100%}
-.thumb .badge{position:absolute;top:12px;right:12px;background:var(--card)}
-.proj-body{padding:22px;display:grid;gap:12px;align-content:start}
-.proj-body h3{font-size:1.15rem}
-.proj-body p{color:var(--muted);font-size:.93rem}
-.proj-body .btn{justify-self:start;margin-top:4px}
-.empty{padding:32px;text-align:center;color:var(--muted)}
-.note{margin-top:24px;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
-
-/* Showcase */
-.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px}
-.controls label{font-size:.85rem;color:var(--muted)}
-select,input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-select{width:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
-.kpi{padding:18px}
-.kpi small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:6px}
-.kpi strong{font-family:var(--font-display);font-size:1.7rem;font-variant-numeric:tabular-nums}
-.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.chart{padding:20px;min-width:0}
-.chart.wide{grid-column:1/-1}
-.chart h3{font-size:1rem;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.chart svg{width:100%;height:auto;display:block;overflow:visible}
-.ax{fill:var(--muted);font-size:11px;font-family:var(--font-body)}
-.grid-l{stroke:var(--line);stroke-width:1}
-.bar{fill:var(--teal);transition:fill .2s,opacity .2s;cursor:pointer}
-.bar:hover,.bar:focus-visible{fill:var(--blue)}
-.line-p{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.dot{fill:var(--card);stroke:var(--blue);stroke-width:2;cursor:pointer}
-.seg{cursor:pointer;transition:opacity .2s}
-.seg:hover{opacity:.8}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin-top:12px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.skel{height:220px;border-radius:10px;background:linear-gradient(90deg,var(--bg2),var(--line),var(--bg2));background-size:200% 100%;animation:shimmer 1.2s infinite}
-@keyframes shimmer{to{background-position:-200% 0}}
-.tt{position:fixed;z-index:90;pointer-events:none;padding:6px 10px;border-radius:8px;font-size:.8rem;background:var(--fg);color:var(--bg);opacity:0;transition:opacity .12s;white-space:nowrap}
-
-/* Workflow */
-.flow{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:s}
-.flow::before{content:"";position:absolute;top:27px;left:6%;right:6%;border-top:2px dashed var(--line)}
-.flow::after{content:"";position:absolute;top:26px;left:6%;width:12px;height:4px;border-radius:2px;background:var(--teal);animation:travel 5s linear infinite}
-@keyframes travel{from{left:6%;opacity:1}to{left:calc(94% - 12px);opacity:.2}}
-.step{position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:10px;text-align:center;padding:0}
-.step .node{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);color:var(--muted);transition:all .25s;position:relative;z-index:1}
-.step .node svg{width:22px;height:22px}
-.step span{font-size:.85rem;font-weight:600;color:var(--muted);transition:color .2s}
-.step:hover .node,.step[aria-selected="true"] .node{border-color:var(--teal);color:var(--teal);transform:translateY(-3px)}
-.step[aria-selected="true"] span{color:var(--fg)}
-.flow-detail{margin-top:32px;padding:24px;display:grid;gap:8px}
-.flow-detail h3{font-size:1.15rem}
-.flow-detail p{color:var(--muted);max-width:720px}
-
-/* Education */
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.edu .card{padding:24px;display:grid;gap:8px;align-content:start}
-.edu h3{font-size:1.1rem}
-.edu .when{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}
-.edu p{color:var(--muted);font-size:.95rem}
-.bl{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem;display:grid;gap:6px}
-.sub-h{font-family:var(--font-display);font-size:1.2rem;margin:40px 0 16px}
-
-/* Resume + Contact */
-.resume{padding:32px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
-.resume>*{min-width:0}
-.doc-ico{width:64px;height:84px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted)}
-.doc-ico svg{width:26px;height:26px}
-.resume h3{font-size:1.25rem;margin-bottom:6px}
-.resume p{color:var(--muted)}
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px}
-.contact>*{min-width:0}
-.c-list{display:grid;gap:14px;align-content:start}
-.c-item{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.c-item small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.c-item span.v{word-break:break-all;font-weight:500}
-form.card{padding:24px;display:grid;gap:16px}
-.field{display:grid;gap:6px}
-.field label{font-size:.85rem;font-weight:600}
-.field .err{color:#F87171;font-size:.8rem;min-height:1em}
-:root[data-theme="light"] .field .err{color:#B91C1C}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .field .err{color:#B91C1C}}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#F87171}
-textarea{min-height:130px;resize:vertical}
-.status{padding:14px 16px;border-radius:10px;border:1px solid var(--line);font-size:.92rem;display:none;gap:10px}
-.status.show{display:grid}
-.status.ok{border-color:var(--teal)}
-.status.bad{border-color:#F87171}
-.status pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.85rem;color:var(--muted);max-height:160px;overflow:auto}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-
-/* Footer */
-footer{border-top:1px solid var(--line);padding-block:40px}
-.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-.foot nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
-.foot nav a:hover{color:var(--fg)}
-.copy{width:100%;color:var(--muted);font-size:.85rem}
-
-/* Modal */
-.overlay{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.7);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.overlay.open{display:flex}
-.modal{width:100%;max-width:780px;margin:24px 0;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);animation:pop .25s ease}
-@keyframes pop{from{opacity:.4;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.modal header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:24px 24px 0}
-.modal header h2{font-size:1.6rem;font-weight:800}
-.modal .body{padding:20px 24px 28px;display:grid;gap:22px}
-.modal section{display:grid;gap:8px}
-.modal h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-.modal section p{color:var(--muted)}
-.todo{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:.92rem}
-.shot{aspect-ratio:16/7;max-width:100%;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
-
-#toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(8px);background:var(--card)}
-#toTop.show{opacity:1;pointer-events:auto;transform:none}
-.rv{transform:translateY(14px);transition:transform .6s ease}
-.rv.in{transform:none}
-
-@media (max-width:900px){
-  .hero-grid,.about,.contact{grid-template-columns:1fr}
-  .chart-grid{grid-template-columns:minmax(0,1fr)}
-  .resume{grid-template-columns:1fr;justify-items:start}
-  .flow{grid-template-columns:1fr;gap:6px}
-  .flow::before,.flow::after{display:none}
-  .step{grid-template-columns:54px 1fr;justify-items:start;text-align:left;align-items:center;gap:14px;padding:6px 0}
-}
-@media (max-width:1040px){
-  .menu-btn{display:grid}
-  .nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:none}
-  .nav.open{display:flex}
-  .nav a{padding:14px 4px;font-size:1rem}
-  .nav a::after{left:4px;right:auto;width:28px}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .line-p{stroke-dashoffset:0}
-}
-</style>
-</head>
-<body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Nitish Kumar Yadav, back to top"><b>NY</b><span>Nitish Kumar Yadav</span></a>
-    <nav class="nav" id="nav" aria-label="Primary">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#showcase">Charts</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#education">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="tools">
-      <a class="btn sm primary" href="#resume" id="navResume">Resume</a>
-      <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch to light theme"></button>
-      <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-</header>
-
-<main id="top">
-<section class="hero" id="home" aria-labelledby="h1">
-  <svg class="hero-bg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 470 C120 430 180 500 300 440 S470 330 590 380 S780 250 900 290 S1100 170 1200 200" stroke="var(--teal)"/>
-    <path d="M0 540 C150 520 220 560 360 500 S560 450 680 480 S880 380 1000 400 S1130 340 1200 350" stroke="var(--blue)"/>
-  </svg>
-  <div class="wrap hero-grid">
-    <div>
-      <p class="name"><span>Nitish Kumar Yadav</span><span class="badge teal">Aspiring Data Analyst</span></p>
-      <h1 id="h1">Turning Data Into <em>Meaningful Insights.</em></h1>
-      <p class="lead">I am an aspiring Data Analyst passionate about transforming raw data into meaningful insights through Excel, SQL, Power BI, and Python.</p>
-      <p class="rotor" aria-hidden="true">Currently working with <span id="rotor">Excel</span></p>
-      <div class="cta">
-        <a class="btn primary mag" href="#projects">Explore My Projects</a>
-        <a class="btn mag" href="#resume" id="heroResume">Download Resume</a>
-        <a class="btn mag" href="#contact">Let's Connect</a>
+      }
+      @media (max-width: 900px) {
+        .hero-grid,
+        .about,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .chart-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .resume {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .flow::before,
+        .flow::after {
+          display: none;
+        }
+        .step {
+          grid-template-columns: 54px 1fr;
+          justify-items: start;
+          text-align: left;
+          align-items: center;
+          gap: 14px;
+          padding: 6px 0;
+        }
+      }
+      @media (max-width: 1040px) {
+        .menu-btn {
+          display: grid;
+        }
+        .nav {
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          background: var(--bg);
+          border-bottom: 1px solid var(--line);
+          padding: 8px max(16px, env(safe-area-inset-right, 0px)) 12px
+            max(16px, env(safe-area-inset-left, 0px));
+          display: none;
+        }
+        .nav.open {
+          display: flex;
+        }
+        .nav a {
+          padding: 14px 4px;
+          font-size: 1rem;
+        }
+        .nav a::after {
+          left: 4px;
+          right: auto;
+          width: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+        .line-p {
+          stroke-dashoffset: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a
+          class="brand"
+          href="#top"
+          aria-label="Nitish Kumar Yadav, back to top"
+          ><b>NY</b><span class="logoName">Nitish Kumar Yadav</span></a
+        >
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#showcase">Charts</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#education">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="tools">
+          <a class="btn sm primary" href="#resume" id="navResume">Resume</a>
+          <button
+            class="iconbtn"
+            id="themeBtn"
+            type="button"
+            aria-label="Switch to light theme"
+          ></button>
+          <button
+            class="iconbtn menu-btn"
+            id="menuBtn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="badges" aria-label="Core technologies">
-        <span class="badge">Excel</span><span class="badge">SQL</span><span class="badge">Power BI</span><span class="badge">Python</span><span class="badge">Pandas</span><span class="badge">NumPy</span>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="home" aria-labelledby="h1">
+        <svg
+          class="hero-bg"
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 470 C120 430 180 500 300 440 S470 330 590 380 S780 250 900 290 S1100 170 1200 200"
+            stroke="var(--teal)"
+          />
+          <path
+            d="M0 540 C150 520 220 560 360 500 S560 450 680 480 S880 380 1000 400 S1130 340 1200 350"
+            stroke="var(--blue)"
+          />
+        </svg>
+        <div class="wrap hero-grid">
+          <div>
+            <p class="name">
+              <span>Nitish Kumar Yadav</span
+              ><span class="badge teal">Data Analyst</span>
+            </p>
+            <h1 id="h1">Turning Data Into <em>Meaningful Insights.</em></h1>
+            <p class="lead">
+              I am a Data Analyst passionate about transforming raw
+              data into meaningful insights through Excel, SQL, Power BI, and
+              Python.
+            </p>
+            <p class="rotor" aria-hidden="true">
+              Currently working with <span id="rotor">Excel</span>
+            </p>
+            <div class="cta">
+              <a class="btn primary mag" href="#projects"
+                >Explore My Projects</a
+              >
+              <a class="btn mag" href="#resume" id="heroResume"
+                >Download Resume</a
+              >
+              <a class="btn mag" href="#contact">Let's Connect</a>
+            </div>
+            <div class="badges" aria-label="Core technologies">
+              <span class="badge">Excel</span><span class="badge">SQL</span
+              ><span class="badge">Power BI</span
+              ><span class="badge">Python</span><span class="badge">Pandas</span
+              ><span class="badge">NumPy</span>
+            </div>
+            <div class="socials" id="heroSocials"></div>
+          </div>
+          <aside
+            class="card solve"
+            aria-label="Analytical problems I want to work on"
+          >
+            <h3>
+              Problems I want to work on <span class="demo-tag">Demo Data</span>
+            </h3>
+            <svg
+              class="spark"
+              viewBox="0 0 320 90"
+              role="img"
+              aria-label="Illustrative demo trend line"
+            >
+              <line x1="0" y1="80" x2="320" y2="80" class="grid-l" />
+              <polyline
+                class="line-p"
+                pathLength="1"
+                points="0,70 40,58 80,64 120,40 160,46 200,26 240,32 280,12 320,18"
+                style="stroke: var(--teal)"
+              />
+            </svg>
+            <ul>
+              <li>Cleaning messy records so they can be trusted</li>
+              <li>Turning tables into dashboards people actually read</li>
+              <li>Reporting trends that support business decisions</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="sec alt" id="about" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">About</p>
+            <h2 id="about-h">A careful, curious approach to data.</h2>
+          </div>
+          <div class="about rv">
+            <div>
+              <p>
+                I completed my Bachelor of Computer Applications in 2025 at
+                Maharshi Markandeshwar Deemed University, and my interest in
+                data analytics has grown out of that foundation in computing and
+                databases.
+              </p>
+              <p>
+                I like starting from a question, working out what the data can
+                and cannot say, and then choosing the simplest way to show the
+                answer. Excel, SQL, Power BI and Python are the tools I use to
+                clean, transform and explore data and to present it as clear
+                reports and dashboards.
+              </p>
+              <p>
+                I am looking for roles as a Data Analyst, Junior Data Analyst,
+                MIS Analyst or Business Intelligence Analyst, where I can
+                support data-driven decisions and keep learning from real
+                business problems.
+              </p>
+            </div>
+            <aside class="card facts">
+              <dl>
+                <div>
+                  <dt>Based in</dt>
+                  <dd>Gurugram, Haryana, India</dd>
+                </div>
+                <div>
+                  <dt>Education</dt>
+                  <dd>BCA, 2022 to 2025</dd>
+                </div>
+                <div>
+                  <dt>Looking for</dt>
+                  <dd>Data Analyst, MIS and BI roles</dd>
+                </div>
+                <div>
+                  <dt>Core tools</dt>
+                  <dd>Excel, SQL, Power BI, Python</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+          <div class="traits">
+            <div class="card trait rv">
+              <h3>Analytical mindset</h3>
+              <p>Check the data before drawing conclusions from it.</p>
+            </div>
+            <div class="card trait rv">
+              <h3>Problem solving</h3>
+              <p>Break a vague question into steps that can be tested.</p>
+            </div>
+            <div class="card trait rv">
+              <h3>Business intelligence</h3>
+              <p>
+                Interested in reporting that helps people decide, not only
+                describe.
+              </p>
+            </div>
+            <div class="card trait rv">
+              <h3>Continuous learning</h3>
+              <p>
+                Building skills through coursework, certifications and practice
+                projects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="skills" aria-labelledby="skills-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">Technical skills</p>
+            <h2 id="skills-h">Tools and methods I work with.</h2>
+            <p>
+              Hover or focus a skill for a short description. No ratings are
+              shown, because I would rather show the work once the projects are
+              complete.
+            </p>
+          </div>
+          <div
+            class="chips"
+            id="skillChips"
+            role="group"
+            aria-label="Filter skills by category"
+          ></div>
+          <div class="skill-grid" id="skillGrid"></div>
+        </div>
+      </section>
+
+      <section class="sec alt" id="projects" aria-labelledby="proj-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">Featured projects</p>
+            <h2 id="proj-h">Three completed Excel projects, three planned.</h2>
+            <p>
+              The first three are Excel projects I have completed. The other
+              three are planned concepts marked Coming Soon, and no findings,
+              datasets or repositories are claimed for them.
+            </p>
+          </div>
+          <div
+            class="chips"
+            id="projChips"
+            role="group"
+            aria-label="Filter projects"
+          ></div>
+          <div class="proj-grid" id="projGrid" aria-live="polite"></div>
+          <p class="note">
+            Open any project for its details. Dataset information, screenshots
+            and project file links will be added as they become ready. Edit the
+            PROJECTS list in the script to update a card.
+          </p>
+        </div>
+      </section>
+
+      <section class="sec" id="showcase" aria-labelledby="show-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">Visualization showcase</p>
+            <h2 id="show-h">What my dashboards will look like.</h2>
+            <p>
+              <span class="demo-tag">Demo Data</span> All numbers below are
+              invented for illustration. They are not real business results and
+              not outcomes from my work.
+            </p>
+          </div>
+          <div class="controls">
+            <div>
+              <label for="regionSel">Region (demo)</label><br /><select
+                id="regionSel"
+              >
+                <option value="All">All regions</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+              </select>
+            </div>
+            <div>
+              <label for="catSel">Category for line chart (demo)</label
+              ><br /><select id="catSel">
+                <option value="A">Category A</option>
+                <option value="B">Category B</option>
+                <option value="C">Category C</option>
+              </select>
+            </div>
+          </div>
+          <div id="showArea">
+            <div class="skel" aria-label="Loading charts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec alt" id="workflow" aria-labelledby="flow-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">My analytics workflow</p>
+            <h2 id="flow-h">From raw data to a decision.</h2>
+            <p>Select a stage to see how I approach it.</p>
+          </div>
+          <div
+            class="flow"
+            id="flow"
+            role="tablist"
+            aria-label="Analytics workflow stages"
+          ></div>
+          <div
+            class="card flow-detail"
+            id="flowDetail"
+            role="tabpanel"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section class="sec" id="education" aria-labelledby="edu-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">Training and experience</p>
+            <h2 id="edu-h">Training, education and certifications.</h2>
+          </div>
+          <h3 class="sub-h" style="margin-top: 0">Training and experience</h3>
+          <div class="edu">
+            <div class="card rv">
+              <span class="when">3 months</span>
+              <h3>Data Analyst Trainee, ETASHA Society</h3>
+              <p>
+                <span class="badge warn"
+                  >3-month trainee program, not full-time employment</span
+                >
+              </p>
+              <ul class="bl">
+                <li>
+                  Gaining practical experience in data analysis using Excel,
+                  SQL, Power BI and Python.
+                </li>
+                <li>
+                  Learning data cleaning, data validation and exploratory data
+                  analysis.
+                </li>
+                <li>
+                  Developing analytical reports and interactive dashboards.
+                </li>
+                <li>
+                  Applying data analysis techniques to solve business problems.
+                </li>
+              </ul>
+            </div>
+            <div class="card rv">
+              <span class="when">Internship, 6 weeks</span>
+              <h3>Software Developer Intern, GIP Infosystem</h3>
+              <p>
+                In-office. Worked on an Employee Management System using SQL and
+                structured employee records.
+              </p>
+            </div>
+          </div>
+          <h3 class="sub-h">Education</h3>
+          <div class="edu">
+            <div class="card rv">
+              <span class="when">2022 to 2025</span>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p>Maharshi Markandeshwar Deemed University, Mullana.</p>
+            </div>
+          </div>
+          <h3 class="sub-h">Certifications</h3>
+          <div class="edu">
+            <div class="card rv">
+              <span class="when">September 2026</span>
+              <h3>AI Data Engineering Analyst</h3>
+              <p>NASSCOM.</p>
+            </div>
+            <div class="card rv">
+              <span class="when">September 2026</span>
+              <h3>Mastering Power BI: Data Analysis and Dashboard Creation</h3>
+              <p>PHN Technology.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec alt" id="resume" aria-labelledby="res-h">
+        <div class="wrap">
+          <div class="card resume rv">
+            <div class="doc-ico" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 3v5h5M9 13h6M9 17h6" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="res-h" style="font-size: 1.4rem; font-weight: 800">
+                Resume
+              </h2>
+              <p id="resumeText">
+                My PDF resume has not been added yet. This button turns on once
+                the file link is set in the site settings.
+              </p>
+            </div>
+            <a
+              class="btn primary"
+              id="resumeBtn"
+              href="#resume"
+              aria-disabled="false"
+              >View Resume</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="contact" aria-labelledby="con-h">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">Contact</p>
+            <h2 id="con-h">Let's connect.</h2>
+            <p>
+              For Data Analyst, MIS and Business Intelligence opportunities,
+              reach out using any of the details below.
+            </p>
+          </div>
+          <div class="contact">
+            <div class="c-list">
+              <div class="card c-item">
+                <div>
+                  <small>Email</small><span class="v" id="emailV"></span>
+                </div>
+                <button class="btn sm" type="button" data-copy="email">
+                  Copy
+                </button>
+              </div>
+              <div class="card c-item">
+                <div>
+                  <small>Phone</small><span class="v" id="phoneV"></span>
+                </div>
+                <button class="btn sm" type="button" data-copy="phone">
+                  Copy
+                </button>
+              </div>
+              <div class="card c-item">
+                <div>
+                  <small>LinkedIn</small><span class="v" id="liV"></span>
+                </div>
+                <a
+                  class="btn sm"
+                  id="liBtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open</a
+                >
+              </div>
+              <div class="card c-item">
+                <div><small>GitHub</small><span class="v" id="ghV"></span></div>
+                <a
+                  class="btn sm"
+                  id="ghBtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-disabled="true"
+                  >Not added</a
+                >
+              </div>
+            </div>
+            <form class="card" id="cform" novalidate>
+              <div class="field">
+                <label for="fName">Full name</label
+                ><input
+                  id="fName"
+                  name="name"
+                  autocomplete="name"
+                  aria-describedby="eName"
+                />
+                <div class="err" id="eName"></div>
+              </div>
+              <div class="field">
+                <label for="fEmail">Email</label
+                ><input
+                  id="fEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  aria-describedby="eEmail"
+                />
+                <div class="err" id="eEmail"></div>
+              </div>
+              <div class="field">
+                <label for="fSubject">Subject</label
+                ><input
+                  id="fSubject"
+                  name="subject"
+                  aria-describedby="eSubject"
+                />
+                <div class="err" id="eSubject"></div>
+              </div>
+              <div class="field">
+                <label for="fMsg">Message</label
+                ><textarea
+                  id="fMsg"
+                  name="message"
+                  aria-describedby="eMsg"
+                ></textarea>
+                <div class="err" id="eMsg"></div>
+              </div>
+              <button class="btn primary mag" type="submit">
+                Prepare message
+              </button>
+              <div
+                class="status"
+                id="status"
+                role="status"
+                aria-live="polite"
+              ></div>
+              <p class="muted" style="font-size: 0.82rem">
+                This page has no mail server behind it, so the form prepares an
+                email draft for you to send from your own mail app. Nothing is
+                sent from this page.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer >
+      <div class="wrap foot">
+        <div>
+          <strong style="font-family: var(--font-display)"
+            >Nitish Kumar Yadav</strong
+          ><br /><span class="muted">Data Analyst</span>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#workflow">Workflow</a><a href="#education">Experience</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <div class="socials" id="footSocials" style="margin: 0"></div>
+        <p class="copy">
+          &copy; <span id="yr"></span> Nitish Kumar Yadav. All rights reserved.
+        </p>
       </div>
-      <div class="socials" id="heroSocials"></div>
-    </div>
-    <aside class="card solve" aria-label="Analytical problems I want to work on">
-      <h3>Problems I want to work on <span class="demo-tag">Demo Data</span></h3>
-      <svg class="spark" viewBox="0 0 320 90" role="img" aria-label="Illustrative demo trend line">
-        <line x1="0" y1="80" x2="320" y2="80" class="grid-l"/>
-        <polyline class="line-p" pathLength="1" points="0,70 40,58 80,64 120,40 160,46 200,26 240,32 280,12 320,18" style="stroke:var(--teal)"/>
+    </footer>
+
+    <button class="iconbtn" id="toTop" type="button" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
-      <ul>
-        <li>Cleaning messy records so they can be trusted</li>
-        <li>Turning tables into dashboards people actually read</li>
-        <li>Reporting trends that support business decisions</li>
-      </ul>
-    </aside>
-  </div>
-</section>
-
-<section class="sec alt" id="about" aria-labelledby="about-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">About</p><h2 id="about-h">A careful, curious approach to data.</h2></div>
-    <div class="about rv">
-      <div>
-        <p>I completed my Bachelor of Computer Applications in 2025 at Maharshi Markandeshwar Deemed University, and my interest in data analytics has grown out of that foundation in computing and databases.</p>
-        <p>I like starting from a question, working out what the data can and cannot say, and then choosing the simplest way to show the answer. Excel, SQL, Power BI and Python are the tools I use to clean, transform and explore data and to present it as clear reports and dashboards.</p>
-        <p>I am looking for roles as a Data Analyst, Junior Data Analyst, MIS Analyst or Business Intelligence Analyst, where I can support data-driven decisions and keep learning from real business problems.</p>
-      </div>
-      <aside class="card facts"><dl>
-        <div><dt>Based in</dt><dd>Gurugram, Haryana, India</dd></div>
-        <div><dt>Education</dt><dd>BCA, 2022 to 2025</dd></div>
-        <div><dt>Looking for</dt><dd>Data Analyst, MIS and BI roles</dd></div>
-        <div><dt>Core tools</dt><dd>Excel, SQL, Power BI, Python</dd></div>
-      </dl></aside>
+    </button>
+    <div class="tt" id="tt" role="tooltip"></div>
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div
+        class="modal"
+        id="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mTitle"
+        tabindex="-1"
+      ></div>
     </div>
-    <div class="traits">
-      <div class="card trait rv"><h3>Analytical mindset</h3><p>Check the data before drawing conclusions from it.</p></div>
-      <div class="card trait rv"><h3>Problem solving</h3><p>Break a vague question into steps that can be tested.</p></div>
-      <div class="card trait rv"><h3>Business intelligence</h3><p>Interested in reporting that helps people decide, not only describe.</p></div>
-      <div class="card trait rv"><h3>Continuous learning</h3><p>Building skills through coursework, certifications and practice projects.</p></div>
-    </div>
-  </div>
-</section>
 
-<section class="sec" id="skills" aria-labelledby="skills-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Technical skills</p><h2 id="skills-h">Tools and methods I work with.</h2><p>Hover or focus a skill for a short description. No ratings are shown, because I would rather show the work once the projects are complete.</p></div>
-    <div class="chips" id="skillChips" role="group" aria-label="Filter skills by category"></div>
-    <div class="skill-grid" id="skillGrid"></div>
-  </div>
-</section>
+    <script>
+      (function () {
+        "use strict";
+        /* ---- Site settings: edit these to update the page ---- */
+        var CONFIG = {
+          email: "nynitishyn@gmail.com",
+          phone: "+91-9468322399",
+          linkedin: "https://www.linkedin.com/in/ni30ya2/",
+          github: "https://github.com/nitishyaduv",
+          resumeUrl:
+            "https://drive.google.com/file/d/1XHt-6DQ87uxOgAsXGLHVZntuP5P-yKlk/view?usp=sharing",
+        };
+        var PROJECTS = [
+          {
+            id: "nk-industries-sales",
+            title: "NK Industries Sales Performance Dashboard",
+            status: "Completed",
+            tools: ["Excel"],
+            filters: ["Excel", "Business Analytics"],
+            short:
+              "Interactive Excel dashboard tracking revenue, product-line performance, regional distribution and period-over-period trends.",
+            toolsNote:
+              "Microsoft Excel: PivotTables, Pivot Charts, Slicers, KPI cards.",
+            details: [
+              [
+                "Objective and design",
+                "Designed an interactive sales analytics dashboard to track revenue, product-line performance, regional distribution and period-over-period trends.",
+              ],
+              [
+                "Execution",
+                "Structured raw sales records using PivotTables, dynamic slicers and custom KPI cards so the data can be filtered quickly by product category, region and time period.",
+              ],
+              [
+                "Outcome",
+                "Summarized high-performing segments and sales variances into clear visual charts for quick management review and decision making.",
+              ],
+            ],
+          },
+          {
+            id: "daily-operations-mis",
+            title: "Daily Operations MIS & Productivity Report",
+            status: "Completed",
+            tools: ["Excel"],
+            filters: ["Excel", "Business Analytics"],
+            short:
+              "Excel report on 260+ operational records covering task completion, error rates and hourly productivity benchmarks.",
+            toolsNote:
+              "Microsoft Excel: SUMIFS, IF/AND, Data Validation, Conditional Formatting.",
+            details: [
+              [
+                "Objective and scope",
+                "Analyzed 260+ operational records to evaluate team-level task completion rates, error rates and hourly productivity benchmarks.",
+              ],
+              [
+                "Data transformation",
+                "Applied data validation rules, SUMIFS and nested IF/AND formulas to clean records, calculate KPIs and standardize daily performance reporting.",
+              ],
+              [
+                "Business insight",
+                "Implemented conditional formatting status flags and summary charts to highlight underperforming teams requiring immediate operational attention.",
+              ],
+            ],
+          },
+          {
+            id: "attendance-leave-tracker",
+            title: "Automated Attendance & Leave MIS Tracker",
+            status: "Completed",
+            tools: ["Excel"],
+            filters: ["Excel", "Business Analytics"],
+            short:
+              "Automated monthly workforce tracker for department attendance and leave thresholds, with a month selector.",
+            toolsNote:
+              "Microsoft Excel: VLOOKUP, SUMIFS, COUNTIFS, Dynamic Charts.",
+            details: [
+              [
+                "Objective and design",
+                "Built an automated monthly workforce tracker to monitor department-level attendance percentages and flag employees exceeding leave thresholds.",
+              ],
+              [
+                "Automation and outcome",
+                "Integrated VLOOKUP, SUMIFS and COUNTIFS functions with a dynamic month-selector drop-down to automate summary tables and visual charts.",
+              ],
+            ],
+          },
+          {
+            id: "ecommerce-data",
+            title: "E-commerce Data Analysis",
+            status: "Coming Soon",
+            tools: ["SQL"],
+            filters: ["SQL"],
+            short:
+              "Planned: query orders, customers and products with SQL to understand purchasing patterns.",
+            overview:
+              "Planned SQL project on e-commerce order data. Scope and dataset are still to be decided.",
+            method: "SQL queries",
+          },
+          {
+            id: "customer-behaviour",
+            title: "Customer Behaviour Analysis",
+            status: "Coming Soon",
+            tools: ["Python", "Pandas", "NumPy"],
+            filters: ["Python", "Business Analytics"],
+            short:
+              "Planned: explore customer data with Pandas and NumPy to find groups and patterns.",
+            overview:
+              "Planned Python project on customer behaviour. Scope and dataset are still to be decided.",
+            method: "Python techniques",
+          },
+          {
+            id: "financial-performance",
+            title: "Financial Performance Analysis",
+            status: "Coming Soon",
+            tools: ["SQL", "Python"],
+            filters: ["SQL", "Python", "Business Analytics"],
+            short:
+              "Planned: combine SQL queries and Python analysis to review financial performance data.",
+            overview:
+              "Planned SQL and Python project on financial performance data. Scope and dataset are still to be decided.",
+            method: "SQL queries and Python techniques",
+          },
+        ];
+        var SKILLS = [
+          {
+            cat: "Data Analysis",
+            ico: "table",
+            items: [
+              [
+                "Microsoft Excel",
+                "PivotTables, slicers, SUMIFS, VLOOKUP, COUNTIFS, conditional formatting and dashboards. Used in my three completed projects.",
+              ],
+              [
+                "Data Validation",
+                "Rules and checks that keep records consistent and catch errors early.",
+              ],
+              [
+                "Data Cleaning",
+                "Fixing missing, duplicate and inconsistent records before analysis.",
+              ],
+              [
+                "Data Transformation",
+                "Reshaping and combining data into a form ready for analysis.",
+              ],
+              [
+                "Exploratory Data Analysis",
+                "Looking at distributions and relationships to understand a dataset.",
+              ],
+              [
+                "Problem Solving",
+                "Turning a vague question into steps that can be checked.",
+              ],
+            ],
+          },
+          {
+            cat: "Programming",
+            ico: "code",
+            items: [
+              [
+                "SQL",
+                "Querying and structuring relational data. Used in my internship project.",
+              ],
+              ["Python", "Scripting for data cleaning and analysis."],
+              ["Pandas", "Python library for working with tables of data."],
+              ["NumPy", "Python library for numerical operations on arrays."],
+            ],
+          },
+          {
+            cat: "Business Intelligence",
+            ico: "dash",
+            items: [
+              [
+                "Power BI",
+                "Building reports and dashboards. Completed a Power BI course.",
+              ],
+              [
+                "Business Intelligence",
+                "Using data to answer questions that support business decisions.",
+              ],
+              [
+                "Reporting and Analysis",
+                "Summarising findings in a form decision makers can use.",
+              ],
+            ],
+          },
+          {
+            cat: "Data Visualization",
+            ico: "chart",
+            items: [
+              [
+                "Data Visualization",
+                "Choosing charts that show a pattern clearly and honestly.",
+              ],
+              [
+                "Dashboard Development",
+                "Combining charts and key figures into one working view.",
+              ],
+            ],
+          },
+        ];
+        var ICONS = {
+          table:
+            '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+          code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+          dash: '<rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="15" width="8" height="6" rx="1"/>',
+          chart:
+            '<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>',
+          github:
+            '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+          linkedin:
+            '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+          sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+          moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+          raw: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+          clean: '<path d="M3 6h18M6 6l1 14h10l1-14M9 6V4h6v2"/>',
+          trans: '<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+          eda: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+          viz: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+          insight:
+            '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+          decide: '<path d="M5 12l5 5L20 7"/>',
+        };
+        function svg(name, size) {
+          return (
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            ICONS[name] +
+            "</svg>"
+          );
+        }
+        var $ = function (s, r) {
+          return (r || document).querySelector(s);
+        };
+        var $$ = function (s, r) {
+          return Array.prototype.slice.call(
+            (r || document).querySelectorAll(s),
+          );
+        };
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var root = document.documentElement;
 
-<section class="sec alt" id="projects" aria-labelledby="proj-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Featured projects</p><h2 id="proj-h">Three completed Excel projects, three planned.</h2><p>The first three are Excel projects I have completed. The other three are planned concepts marked Coming Soon, and no findings, datasets or repositories are claimed for them.</p></div>
-    <div class="chips" id="projChips" role="group" aria-label="Filter projects"></div>
-    <div class="proj-grid" id="projGrid" aria-live="polite"></div>
-    <p class="note">Open any project for its details. Dataset information, screenshots and project file links will be added as they become ready. Edit the PROJECTS list in the script to update a card.</p>
-  </div>
-</section>
+        /* ---- Theme ---- */
+        function effective() {
+          return (
+            root.getAttribute("data-theme") ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark")
+          );
+        }
+        function paintThemeBtn() {
+          var t = effective(),
+            b = $("#themeBtn");
+          b.innerHTML = svg(t === "dark" ? "sun" : "moon");
+          b.setAttribute(
+            "aria-label",
+            t === "dark" ? "Switch to light theme" : "Switch to dark theme",
+          );
+        }
+        try {
+          var saved = localStorage.getItem("ny-theme");
+          if (saved === "light" || saved === "dark")
+            root.setAttribute("data-theme", saved);
+        } catch (e) {}
+        $("#themeBtn").addEventListener("click", function () {
+          var next = effective() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("ny-theme", next);
+          } catch (e) {}
+          paintThemeBtn();
+        });
+        paintThemeBtn();
 
-<section class="sec" id="showcase" aria-labelledby="show-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Visualization showcase</p><h2 id="show-h">What my dashboards will look like.</h2><p><span class="demo-tag">Demo Data</span> All numbers below are invented for illustration. They are not real business results and not outcomes from my work.</p></div>
-    <div class="controls">
-      <div><label for="regionSel">Region (demo)</label><br><select id="regionSel"><option value="All">All regions</option><option value="North">North</option><option value="South">South</option></select></div>
-      <div><label for="catSel">Category for line chart (demo)</label><br><select id="catSel"><option value="A">Category A</option><option value="B">Category B</option><option value="C">Category C</option></select></div>
-    </div>
-    <div id="showArea"><div class="skel" aria-label="Loading charts"></div></div>
-  </div>
-</section>
+        /* ---- Nav, progress, scroll spy ---- */
+        var nav = $("#nav"),
+          menuBtn = $("#menuBtn");
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        $$("a", nav).forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+        var prog = $("#progress"),
+          toTop = $("#toTop");
+        function onScroll() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+          prog.style.transform = "scaleX(" + p + ")";
+          toTop.classList.toggle("show", window.scrollY > 600);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        toTop.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+        if ("IntersectionObserver" in window) {
+          var links = {};
+          $$("a", nav).forEach(function (a) {
+            links[a.getAttribute("href").slice(1)] = a;
+          });
+          var spy = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) {
+                  $$("a", nav).forEach(function (a) {
+                    a.classList.remove("active");
+                    a.removeAttribute("aria-current");
+                  });
+                  var a = links[e.target.id];
+                  if (a) {
+                    a.classList.add("active");
+                    a.setAttribute("aria-current", "true");
+                  }
+                }
+              });
+            },
+            { rootMargin: "-45% 0px -50% 0px" },
+          );
+          [
+            "home",
+            "about",
+            "skills",
+            "projects",
+            "showcase",
+            "workflow",
+            "education",
+            "contact",
+          ].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) spy.observe(el);
+          });
+          var rv = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  rv.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.08 },
+          );
+          $$(".rv").forEach(function (el) {
+            rv.observe(el);
+          });
+        } else {
+          $$(".rv").forEach(function (el) {
+            el.classList.add("in");
+          });
+        }
 
-<section class="sec alt" id="workflow" aria-labelledby="flow-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">My analytics workflow</p><h2 id="flow-h">From raw data to a decision.</h2><p>Select a stage to see how I approach it.</p></div>
-    <div class="flow" id="flow" role="tablist" aria-label="Analytics workflow stages"></div>
-    <div class="card flow-detail" id="flowDetail" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
+        /* ---- Rotating tool name ---- */
+        var words = ["Excel", "SQL", "Power BI", "Python"],
+          wi = 0,
+          rotor = $("#rotor");
+        if (!reduce)
+          setInterval(function () {
+            rotor.classList.add("out");
+            setTimeout(function () {
+              wi = (wi + 1) % words.length;
+              rotor.textContent = words[wi];
+              rotor.classList.remove("out");
+            }, 300);
+          }, 2400);
 
-<section class="sec" id="education" aria-labelledby="edu-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Training and experience</p><h2 id="edu-h">Training, education and certifications.</h2></div>
-    <h3 class="sub-h" style="margin-top:0">Training and experience</h3>
-    <div class="edu">
-      <div class="card rv"><span class="when">3 months</span><h3>Data Analyst Trainee, ETASHA Society</h3>
-        <p><span class="badge warn">3-month trainee program, not full-time employment</span></p>
-        <ul class="bl"><li>Gaining practical experience in data analysis using Excel, SQL, Power BI and Python.</li><li>Learning data cleaning, data validation and exploratory data analysis.</li><li>Developing analytical reports and interactive dashboards.</li><li>Applying data analysis techniques to solve business problems.</li></ul></div>
-      <div class="card rv"><span class="when">Internship, 6 weeks</span><h3>Software Developer Intern, GIP Infosystem</h3><p>In-office. Worked on an Employee Management System using SQL and structured employee records.</p></div>
-    </div>
-    <h3 class="sub-h">Education</h3>
-    <div class="edu">
-      <div class="card rv"><span class="when">2022 to 2025</span><h3>Bachelor of Computer Applications (BCA)</h3><p>Maharshi Markandeshwar Deemed University, Mullana.</p></div>
-    </div>
-    <h3 class="sub-h">Certifications</h3>
-    <div class="edu">
-      <div class="card rv"><span class="when">September 2026</span><h3>AI Data Engineering Analyst</h3><p>NASSCOM.</p></div>
-      <div class="card rv"><span class="when">September 2026</span><h3>Mastering Power BI: Data Analysis and Dashboard Creation</h3><p>PHN Technology.</p></div>
-    </div>
-  </div>
-</section>
+        /* ---- Magnetic buttons ---- */
+        if (!reduce && window.matchMedia("(hover: hover)").matches) {
+          $$(".mag").forEach(function (b) {
+            b.addEventListener("pointermove", function (e) {
+              var r = b.getBoundingClientRect();
+              b.style.transform =
+                "translate(" +
+                (e.clientX - r.left - r.width / 2) * 0.15 +
+                "px," +
+                (e.clientY - r.top - r.height / 2) * 0.25 +
+                "px)";
+            });
+            b.addEventListener("pointerleave", function () {
+              b.style.transform = "";
+            });
+          });
+        }
 
-<section class="sec alt" id="resume" aria-labelledby="res-h">
-  <div class="wrap">
-    <div class="card resume rv">
-      <div class="doc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
-      <div>
-        <h2 id="res-h" style="font-size:1.4rem;font-weight:800">Resume</h2>
-        <p id="resumeText">My PDF resume has not been added yet. This button turns on once the file link is set in the site settings.</p>
-      </div>
-      <a class="btn primary" id="resumeBtn" href="#resume" aria-disabled="false">View Resume</a>
-    </div>
-  </div>
-</section>
+        /* ---- Socials, contact info, resume ---- */
+        function socials(el) {
+          var h = "";
+          h += CONFIG.github
+            ? '<a href="' +
+              CONFIG.github +
+              '" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">' +
+              svg("github") +
+              "</a>"
+            : '<span title="GitHub link not added yet" aria-label="GitHub link not added yet">' +
+              svg("github") +
+              "</span>";
+          h += CONFIG.linkedin
+            ? '<a href="' +
+              CONFIG.linkedin +
+              '" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">' +
+              svg("linkedin") +
+              "</a>"
+            : '<span title="LinkedIn link not added yet">' +
+              svg("linkedin") +
+              "</span>";
+          el.innerHTML = h;
+        }
+        socials($("#heroSocials"));
+        socials($("#footSocials"));
+        $("#emailV").textContent = CONFIG.email;
+        $("#phoneV").textContent = CONFIG.phone;
+        $("#liV").textContent = CONFIG.linkedin
+          ? "linkedin.com/in/ni30ya2"
+          : "Not added yet";
+        if (CONFIG.linkedin) $("#liBtn").href = CONFIG.linkedin;
+        else {
+          $("#liBtn").setAttribute("aria-disabled", "true");
+          $("#liBtn").textContent = "Not added";
+        }
+        $("#ghV").textContent = CONFIG.github
+          ? CONFIG.github.replace(/^https?:\/\//, "")
+          : "Add your GitHub URL in the site settings";
+        if (CONFIG.github) {
+          $("#ghBtn").href = CONFIG.github;
+          $("#ghBtn").removeAttribute("aria-disabled");
+          $("#ghBtn").textContent = "Open";
+        }
+        $$("[data-copy]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            copyText(CONFIG[b.getAttribute("data-copy")], b, "Copy");
+          });
+        });
+        function copyText(text, btn, label) {
+          var done = function (ok) {
+            btn.textContent = ok ? "Copied" : "Select and copy";
+            setTimeout(function () {
+              btn.textContent = label;
+            }, 1800);
+          };
+          try {
+            navigator.clipboard.writeText(text).then(
+              function () {
+                done(true);
+              },
+              function () {
+                done(false);
+              },
+            );
+          } catch (e) {
+            done(false);
+          }
+        }
+        $$('a[aria-disabled="true"]').forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            if (a.id === "resumeBtn") e.preventDefault();
+          });
+        });
+        if (CONFIG.resumeUrl) {
+          var rb = $("#resumeBtn");
+          rb.href = CONFIG.resumeUrl;
+          rb.target = "_blank";
+          rb.rel = "noopener noreferrer";
+          rb.removeAttribute("aria-disabled");
+          rb.textContent = "Open Resume (Google Drive)";
+          $("#resumeText").textContent =
+            "My latest resume opens from Google Drive, where it can be viewed or downloaded.";
+          $("#heroResume").href = CONFIG.resumeUrl;
+          $("#heroResume").target = "_blank";
+          $("#navResume").href = CONFIG.resumeUrl;
+          $("#navResume").target = "_blank";
+        }
+        $("#yr").textContent = new Date().getFullYear();
 
-<section class="sec" id="contact" aria-labelledby="con-h">
-  <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Contact</p><h2 id="con-h">Let's connect.</h2><p>For Data Analyst, MIS and Business Intelligence opportunities, reach out using any of the details below.</p></div>
-    <div class="contact">
-      <div class="c-list">
-        <div class="card c-item"><div><small>Email</small><span class="v" id="emailV"></span></div><button class="btn sm" type="button" data-copy="email">Copy</button></div>
-        <div class="card c-item"><div><small>Phone</small><span class="v" id="phoneV"></span></div><button class="btn sm" type="button" data-copy="phone">Copy</button></div>
-        <div class="card c-item"><div><small>LinkedIn</small><span class="v" id="liV"></span></div><a class="btn sm" id="liBtn" target="_blank" rel="noopener noreferrer">Open</a></div>
-        <div class="card c-item"><div><small>GitHub</small><span class="v" id="ghV"></span></div><a class="btn sm" id="ghBtn" target="_blank" rel="noopener noreferrer" aria-disabled="true">Not added</a></div>
-      </div>
-      <form class="card" id="cform" novalidate>
-        <div class="field"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" aria-describedby="eName"><div class="err" id="eName"></div></div>
-        <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="eEmail"><div class="err" id="eEmail"></div></div>
-        <div class="field"><label for="fSubject">Subject</label><input id="fSubject" name="subject" aria-describedby="eSubject"><div class="err" id="eSubject"></div></div>
-        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" aria-describedby="eMsg"></textarea><div class="err" id="eMsg"></div></div>
-        <button class="btn primary mag" type="submit">Prepare message</button>
-        <div class="status" id="status" role="status" aria-live="polite"></div>
-        <p class="muted" style="font-size:.82rem">This page has no mail server behind it, so the form prepares an email draft for you to send from your own mail app. Nothing is sent from this page.</p>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
+        /* ---- Skills ---- */
+        var skillState = "All";
+        function renderSkills() {
+          var cats = ["All"].concat(
+            SKILLS.map(function (s) {
+              return s.cat;
+            }),
+          );
+          $("#skillChips").innerHTML = cats
+            .map(function (c) {
+              return (
+                '<button class="chip" type="button" data-c="' +
+                c +
+                '" aria-pressed="' +
+                (c === skillState) +
+                '">' +
+                c +
+                "</button>"
+              );
+            })
+            .join("");
+          $("#skillGrid").innerHTML = SKILLS.filter(function (s) {
+            return skillState === "All" || s.cat === skillState;
+          })
+            .map(function (s) {
+              return (
+                '<article class="card skill-card"><header><div class="skill-ico">' +
+                svg(s.ico) +
+                "</div><h3>" +
+                s.cat +
+                '</h3></header><div class="tags">' +
+                s.items
+                  .map(function (i) {
+                    return (
+                      '<span class="badge tip" tabindex="0" data-tip="' +
+                      i[1] +
+                      '">' +
+                      i[0] +
+                      "</span>"
+                    );
+                  })
+                  .join("") +
+                "</div></article>"
+              );
+            })
+            .join("");
+        }
+        $("#skillChips").addEventListener("click", function (e) {
+          var b = e.target.closest(".chip");
+          if (b) {
+            skillState = b.getAttribute("data-c");
+            renderSkills();
+          }
+        });
+        renderSkills();
 
-<footer>
-  <div class="wrap foot">
-    <div><strong style="font-family:var(--font-display)">Nitish Kumar Yadav</strong><br><span class="muted">Aspiring Data Analyst</span></div>
-    <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#workflow">Workflow</a><a href="#education">Experience</a><a href="#contact">Contact</a></nav>
-    <div class="socials" id="footSocials" style="margin:0"></div>
-    <p class="copy">&copy; <span id="yr"></span> Nitish Kumar Yadav. All rights reserved.</p>
-  </div>
-</footer>
+        /* ---- Projects ---- */
+        var projState = "All",
+          FILTERS = [
+            "All Projects",
+            "Excel",
+            "SQL",
+            "Power BI",
+            "Python",
+            "Business Analytics",
+          ];
+        function thumb(i) {
+          var bars = [
+            [30, 55],
+            [58, 38],
+            [86, 62],
+            [114, 30],
+            [142, 48],
+            [170, 22],
+          ];
+          var s =
+            '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder thumbnail for ' +
+            PROJECTS[i].title +
+            '"><g opacity=".9">';
+          bars.forEach(function (b, k) {
+            var h = 20 + ((b[1] + i * 13 + k * 7) % 45);
+            s +=
+              '<rect x="' +
+              b[0] +
+              '" y="' +
+              (88 - h) +
+              '" width="16" height="' +
+              h +
+              '" rx="2" fill="' +
+              (k % 2 ? "var(--blue)" : "var(--teal)") +
+              '" opacity=".55"/>';
+          });
+          return (
+            s +
+            '</g><line x1="14" y1="88" x2="190" y2="88" stroke="var(--line)"/></svg>'
+          );
+        }
+        function renderProjects() {
+          $("#projChips").innerHTML = FILTERS.map(function (f) {
+            var v = f === "All Projects" ? "All" : f;
+            return (
+              '<button class="chip" type="button" data-f="' +
+              v +
+              '" aria-pressed="' +
+              (v === projState) +
+              '">' +
+              f +
+              "</button>"
+            );
+          }).join("");
+          var list = PROJECTS.map(function (p, i) {
+            return { p: p, i: i };
+          }).filter(function (o) {
+            return projState === "All" || o.p.filters.indexOf(projState) > -1;
+          });
+          $("#projGrid").innerHTML = list.length
+            ? list
+                .map(function (o) {
+                  return (
+                    '<article class="card proj"><div class="thumb">' +
+                    thumb(o.i) +
+                    '<span class="badge ' +
+                    (o.p.status === "Completed" ? "teal" : "warn") +
+                    '">' +
+                    o.p.status +
+                    '</span></div><div class="proj-body"><h3>' +
+                    o.p.title +
+                    '</h3><div class="tags">' +
+                    o.p.tools
+                      .map(function (t) {
+                        return '<span class="badge">' + t + "</span>";
+                      })
+                      .join("") +
+                    "</div><p>" +
+                    o.p.short +
+                    '</p><button class="btn sm" type="button" data-open="' +
+                    o.p.id +
+                    '">View Details</button></div></article>'
+                  );
+                })
+                .join("")
+            : '<p class="empty">No projects with this tag yet.</p>';
+        }
+        $("#projChips").addEventListener("click", function (e) {
+          var b = e.target.closest(".chip");
+          if (b) {
+            projState = b.getAttribute("data-f");
+            renderProjects();
+          }
+        });
+        renderProjects();
 
-<button class="iconbtn" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<div class="tt" id="tt" role="tooltip"></div>
-<div class="overlay" id="overlay" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"></div></div>
+        /* ---- Project modal ---- */
+        var overlay = $("#overlay"),
+          modal = $("#modal"),
+          lastFocus = null;
+        function openProject(id, fromHash) {
+          var p = PROJECTS.filter(function (x) {
+            return x.id === id;
+          })[0];
+          if (!p) return;
+          lastFocus = document.activeElement;
+          var todo = function (t) {
+            return '<div class="todo">' + t + "</div>";
+          };
+          var done = p.status === "Completed";
+          var sec = function (h, inner) {
+            return "<section><h3>" + h + "</h3>" + inner + "</section>";
+          };
+          var toolsHtml = sec(
+            "Tools used",
+            '<div class="tags">' +
+              p.tools
+                .map(function (t) {
+                  return '<span class="badge teal">' + t + "</span>";
+                })
+                .join("") +
+              '</div><p style="font-size:.85rem">' +
+              (done ? p.toolsNote : "Planned tools, subject to change.") +
+              "</p>",
+          );
+          var inner;
+          if (done) {
+            inner =
+              p.details
+                .map(function (d) {
+                  return sec(d[0], "<p>" + d[1] + "</p>");
+                })
+                .join("") +
+              toolsHtml +
+              sec(
+                "Dataset information",
+                todo("Dataset name and source to be added."),
+              ) +
+              sec(
+                "Dashboard screenshots",
+                '<div class="shot">Screenshots will be added here.</div>',
+              ) +
+              sec(
+                "Links",
+                '<div class="row"><a class="btn sm" href="' +
+                  CONFIG.github +
+                  '" target="_blank" rel="noopener noreferrer">GitHub profile</a><span class="btn sm" aria-disabled="true">Project file: link not added yet</span></div>',
+              );
+          } else {
+            inner =
+              sec("Project overview", "<p>" + p.overview + "</p>") +
+              sec(
+                "Business problem",
+                todo("To be added once the project is defined."),
+              ) +
+              sec(
+                "Dataset information",
+                todo(
+                  "Dataset name, source and licence to be added. No dataset has been chosen yet.",
+                ),
+              ) +
+              toolsHtml +
+              sec(
+                "Data cleaning",
+                todo("Cleaning steps to be documented here."),
+              ) +
+              sec(
+                "Analysis methodology",
+                todo("Approach to be documented here."),
+              ) +
+              sec(
+                p.method,
+                todo("Queries, formulas or code to be added here."),
+              ) +
+              sec(
+                "Dashboard screenshots",
+                '<div class="shot">Screenshots will appear here after the project is built.</div>',
+              ) +
+              sec(
+                "Key findings",
+                todo(
+                  "No findings yet. Only verified results will be listed here.",
+                ),
+              ) +
+              sec(
+                "Business recommendations",
+                todo("To be added after the analysis is complete."),
+              ) +
+              sec(
+                "Links",
+                '<div class="row"><span class="btn sm" aria-disabled="true">GitHub repository: not available yet</span><span class="btn sm" aria-disabled="true">Live dashboard: not available yet</span></div>',
+              );
+          }
+          modal.innerHTML =
+            '<header><div><span class="badge ' +
+            (done ? "teal" : "warn") +
+            '">' +
+            p.status +
+            '</span><h2 id="mTitle" style="margin-top:10px">' +
+            p.title +
+            '</h2></div><button class="iconbtn" type="button" id="mClose" aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="body">' +
+            inner +
+            "</div>";
+          overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          $("#mClose").addEventListener("click", closeProject);
+          modal.focus();
+          if (!fromHash) {
+            try {
+              location.hash = "project-" + id;
+            } catch (e) {}
+          }
+        }
+        function closeProject() {
+          if (!overlay.classList.contains("open")) return;
+          overlay.classList.remove("open");
+          overlay.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          if (location.hash.indexOf("#project-") === 0) {
+            try {
+              history.replaceState(null, "", "#projects");
+            } catch (e) {
+              location.hash = "projects";
+            }
+          }
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        $("#projGrid").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-open]");
+          if (b) openProject(b.getAttribute("data-open"));
+        });
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeProject();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!overlay.classList.contains("open")) return;
+          if (e.key === "Escape") closeProject();
+          if (e.key === "Tab") {
+            var f = $$('button,[href],[tabindex]:not([tabindex="-1"])', modal);
+            if (!f.length) return;
+            var first = f[0],
+              last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        });
+        function fromHash() {
+          if (location.hash.indexOf("#project-") === 0)
+            openProject(location.hash.slice(9), true);
+          else if (overlay.classList.contains("open")) closeProject();
+        }
+        window.addEventListener("hashchange", fromHash);
+        fromHash();
 
-<script>
-(function () {
-  'use strict';
-  /* ---- Site settings: edit these to update the page ---- */
-  var CONFIG = {
-    email: 'nynitishyn@gmail.com',
-    phone: '+91-9468322399',
-    linkedin: 'https://www.linkedin.com/in/ni30ya2/',
-    github: 'https://github.com/nitishyaduv',
-    resumeUrl: 'https://drive.google.com/file/d/1XHt-6DQ87uxOgAsXGLHVZntuP5P-yKlk/view?usp=sharing'
-  };
-  var PROJECTS = [
-    { id: 'nk-industries-sales', title: 'NK Industries Sales Performance Dashboard', status: 'Completed', tools: ['Excel'], filters: ['Excel', 'Business Analytics'],
-      short: 'Interactive Excel dashboard tracking revenue, product-line performance, regional distribution and period-over-period trends.',
-      toolsNote: 'Microsoft Excel: PivotTables, Pivot Charts, Slicers, KPI cards.',
-      details: [
-        ['Objective and design', 'Designed an interactive sales analytics dashboard to track revenue, product-line performance, regional distribution and period-over-period trends.'],
-        ['Execution', 'Structured raw sales records using PivotTables, dynamic slicers and custom KPI cards so the data can be filtered quickly by product category, region and time period.'],
-        ['Outcome', 'Summarized high-performing segments and sales variances into clear visual charts for quick management review and decision making.'] ] },
-    { id: 'daily-operations-mis', title: 'Daily Operations MIS & Productivity Report', status: 'Completed', tools: ['Excel'], filters: ['Excel', 'Business Analytics'],
-      short: 'Excel report on 260+ operational records covering task completion, error rates and hourly productivity benchmarks.',
-      toolsNote: 'Microsoft Excel: SUMIFS, IF/AND, Data Validation, Conditional Formatting.',
-      details: [
-        ['Objective and scope', 'Analyzed 260+ operational records to evaluate team-level task completion rates, error rates and hourly productivity benchmarks.'],
-        ['Data transformation', 'Applied data validation rules, SUMIFS and nested IF/AND formulas to clean records, calculate KPIs and standardize daily performance reporting.'],
-        ['Business insight', 'Implemented conditional formatting status flags and summary charts to highlight underperforming teams requiring immediate operational attention.'] ] },
-    { id: 'attendance-leave-tracker', title: 'Automated Attendance & Leave MIS Tracker', status: 'Completed', tools: ['Excel'], filters: ['Excel', 'Business Analytics'],
-      short: 'Automated monthly workforce tracker for department attendance and leave thresholds, with a month selector.',
-      toolsNote: 'Microsoft Excel: VLOOKUP, SUMIFS, COUNTIFS, Dynamic Charts.',
-      details: [
-        ['Objective and design', 'Built an automated monthly workforce tracker to monitor department-level attendance percentages and flag employees exceeding leave thresholds.'],
-        ['Automation and outcome', 'Integrated VLOOKUP, SUMIFS and COUNTIFS functions with a dynamic month-selector drop-down to automate summary tables and visual charts.'] ] },
-    { id: 'ecommerce-data', title: 'E-commerce Data Analysis', status: 'Coming Soon', tools: ['SQL'], filters: ['SQL'],
-      short: 'Planned: query orders, customers and products with SQL to understand purchasing patterns.',
-      overview: 'Planned SQL project on e-commerce order data. Scope and dataset are still to be decided.', method: 'SQL queries' },
-    { id: 'customer-behaviour', title: 'Customer Behaviour Analysis', status: 'Coming Soon', tools: ['Python', 'Pandas', 'NumPy'], filters: ['Python', 'Business Analytics'],
-      short: 'Planned: explore customer data with Pandas and NumPy to find groups and patterns.',
-      overview: 'Planned Python project on customer behaviour. Scope and dataset are still to be decided.', method: 'Python techniques' },
-    { id: 'financial-performance', title: 'Financial Performance Analysis', status: 'Coming Soon', tools: ['SQL', 'Python'], filters: ['SQL', 'Python', 'Business Analytics'],
-      short: 'Planned: combine SQL queries and Python analysis to review financial performance data.',
-      overview: 'Planned SQL and Python project on financial performance data. Scope and dataset are still to be decided.', method: 'SQL queries and Python techniques' }
-  ];
-  var SKILLS = [
-    { cat: 'Data Analysis', ico: 'table', items: [
-      ['Microsoft Excel', 'PivotTables, slicers, SUMIFS, VLOOKUP, COUNTIFS, conditional formatting and dashboards. Used in my three completed projects.'],
-      ['Data Validation', 'Rules and checks that keep records consistent and catch errors early.'],
-      ['Data Cleaning', 'Fixing missing, duplicate and inconsistent records before analysis.'],
-      ['Data Transformation', 'Reshaping and combining data into a form ready for analysis.'],
-      ['Exploratory Data Analysis', 'Looking at distributions and relationships to understand a dataset.'],
-      ['Problem Solving', 'Turning a vague question into steps that can be checked.'] ] },
-    { cat: 'Programming', ico: 'code', items: [
-      ['SQL', 'Querying and structuring relational data. Used in my internship project.'],
-      ['Python', 'Scripting for data cleaning and analysis.'],
-      ['Pandas', 'Python library for working with tables of data.'],
-      ['NumPy', 'Python library for numerical operations on arrays.'] ] },
-    { cat: 'Business Intelligence', ico: 'dash', items: [
-      ['Power BI', 'Building reports and dashboards. Completed a Power BI course.'],
-      ['Business Intelligence', 'Using data to answer questions that support business decisions.'],
-      ['Reporting and Analysis', 'Summarising findings in a form decision makers can use.'] ] },
-    { cat: 'Data Visualization', ico: 'chart', items: [
-      ['Data Visualization', 'Choosing charts that show a pattern clearly and honestly.'],
-      ['Dashboard Development', 'Combining charts and key figures into one working view.'] ] }
-  ];
-  var ICONS = {
-    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
-    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
-    dash: '<rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="15" width="8" height="6" rx="1"/>',
-    chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>',
-    github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
-    raw: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
-    clean: '<path d="M3 6h18M6 6l1 14h10l1-14M9 6V4h6v2"/>',
-    trans: '<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
-    eda: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
-    viz: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
-    insight: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
-    decide: '<path d="M5 12l5 5L20 7"/>'
-  };
-  function svg(name, size) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>'; }
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
+        /* ---- Demo charts (hand-built SVG) ---- */
+        var MONTHS = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ];
+        var DEMO = {
+          North: [18, 20, 19, 23, 25, 24, 27, 26, 29, 31, 30, 33],
+          South: [24, 28, 26, 30, 33, 31, 35, 34, 37, 40, 39, 43],
+          shares: {
+            All: [34, 28, 23, 15],
+            North: [38, 27, 21, 14],
+            South: [31, 29, 24, 16],
+          },
+          cats: {
+            A: [12, 14, 13, 16, 18, 17, 20, 19, 22, 24, 23, 26],
+            B: [20, 19, 22, 21, 24, 26, 25, 28, 27, 30, 32, 31],
+            C: [9, 11, 10, 12, 11, 14, 15, 14, 17, 16, 18, 20],
+          },
+        };
+        DEMO.All = DEMO.North.map(function (v, i) {
+          return v + DEMO.South[i];
+        });
+        var DCOL = ["var(--teal)", "var(--blue)", "var(--c3)", "var(--c4)"],
+          DNAMES = ["Category A", "Category B", "Category C", "Category D"];
+        var tt = $("#tt");
+        function showTip(e, text) {
+          tt.textContent = text;
+          tt.style.opacity = 1;
+          var x = (e.clientX || e.target.getBoundingClientRect().left) + 14,
+            y = (e.clientY || e.target.getBoundingClientRect().top) - 36;
+          tt.style.left =
+            Math.min(x, window.innerWidth - tt.offsetWidth - 8) + "px";
+          tt.style.top = Math.max(8, y) + "px";
+        }
+        function hideTip() {
+          tt.style.opacity = 0;
+        }
+        function wireTips(scope) {
+          $$("[data-t]", scope).forEach(function (el) {
+            el.addEventListener("pointermove", function (e) {
+              showTip(e, el.getAttribute("data-t"));
+            });
+            el.addEventListener("pointerleave", hideTip);
+            el.addEventListener("focus", function (e) {
+              showTip(e, el.getAttribute("data-t"));
+            });
+            el.addEventListener("blur", hideTip);
+          });
+        }
+        function barChart(vals) {
+          var W = 560,
+            H = 270,
+            L = 38,
+            R = 8,
+            T = 10,
+            B = 28,
+            max = Math.ceil(Math.max.apply(null, vals) / 20) * 20,
+            iw = W - L - R,
+            ih = H - T - B,
+            bw = iw / vals.length;
+          var s =
+            '<svg viewBox="0 0 ' +
+            W +
+            " " +
+            H +
+            '" role="img" aria-label="Demo bar chart of monthly sales index">';
+          for (var t = 0; t <= 4; t++) {
+            var v = (max / 4) * t,
+              y = T + ih - ih * (v / max);
+            s +=
+              '<line class="grid-l" x1="' +
+              L +
+              '" x2="' +
+              (W - R) +
+              '" y1="' +
+              y +
+              '" y2="' +
+              y +
+              '"/><text class="ax" x="' +
+              (L - 6) +
+              '" y="' +
+              (y + 4) +
+              '" text-anchor="end">' +
+              v +
+              "</text>";
+          }
+          vals.forEach(function (v, i) {
+            var h = (ih * v) / max,
+              x = L + i * bw + bw * 0.18;
+            s +=
+              '<rect class="bar" tabindex="0" data-t="' +
+              MONTHS[i] +
+              ": " +
+              v +
+              ' units (demo)" x="' +
+              x +
+              '" y="' +
+              (T + ih - h) +
+              '" width="' +
+              bw * 0.64 +
+              '" height="' +
+              h +
+              '" rx="3"/><text class="ax" x="' +
+              (L + i * bw + bw / 2) +
+              '" y="' +
+              (H - 8) +
+              '" text-anchor="middle">' +
+              MONTHS[i] +
+              "</text>";
+          });
+          return s + "</svg>";
+        }
+        function lineChart(vals, name) {
+          var W = 560,
+            H = 270,
+            L = 38,
+            R = 14,
+            T = 10,
+            B = 28,
+            max = Math.ceil(Math.max.apply(null, vals) / 10) * 10,
+            iw = W - L - R,
+            ih = H - T - B;
+          var pts = vals.map(function (v, i) {
+            return [L + (iw * i) / (vals.length - 1), T + ih - (ih * v) / max];
+          });
+          var s =
+            '<svg viewBox="0 0 ' +
+            W +
+            " " +
+            H +
+            '" role="img" aria-label="Demo line chart of ' +
+            name +
+            ' over twelve months">';
+          for (var t = 0; t <= 4; t++) {
+            var v = (max / 4) * t,
+              y = T + ih - ih * (v / max);
+            s +=
+              '<line class="grid-l" x1="' +
+              L +
+              '" x2="' +
+              (W - R) +
+              '" y1="' +
+              y +
+              '" y2="' +
+              y +
+              '"/><text class="ax" x="' +
+              (L - 6) +
+              '" y="' +
+              (y + 4) +
+              '" text-anchor="end">' +
+              Math.round(v) +
+              "</text>";
+          }
+          s +=
+            '<polyline class="line-p" pathLength="1" points="' +
+            pts
+              .map(function (p) {
+                return p[0] + "," + p[1];
+              })
+              .join(" ") +
+            '"/>';
+          pts.forEach(function (p, i) {
+            s +=
+              '<circle class="dot" tabindex="0" r="5" cx="' +
+              p[0] +
+              '" cy="' +
+              p[1] +
+              '" data-t="' +
+              MONTHS[i] +
+              " " +
+              name +
+              ": " +
+              vals[i] +
+              ' (demo)"/><text class="ax" x="' +
+              p[0] +
+              '" y="' +
+              (H - 8) +
+              '" text-anchor="middle">' +
+              MONTHS[i] +
+              "</text>";
+          });
+          return s + "</svg>";
+        }
+        function donut(shares) {
+          var R = 80,
+            r = 52,
+            cx = 110,
+            cy = 100,
+            tot = shares.reduce(function (a, b) {
+              return a + b;
+            }, 0),
+            a0 = -Math.PI / 2;
+          var s =
+            '<svg viewBox="0 0 220 200" style="max-width:260px;margin:0 auto" role="img" aria-label="Demo donut chart of share by category">';
+          shares.forEach(function (v, i) {
+            var a1 = a0 + (2 * Math.PI * v) / tot,
+              lg = a1 - a0 > Math.PI ? 1 : 0,
+              g = 0.02;
+            var p = function (rad, a) {
+              return (
+                (cx + rad * Math.cos(a)).toFixed(2) +
+                " " +
+                (cy + rad * Math.sin(a)).toFixed(2)
+              );
+            };
+            s +=
+              '<path class="seg" tabindex="0" data-t="' +
+              DNAMES[i] +
+              ": " +
+              Math.round((100 * v) / tot) +
+              '% (demo)" fill="' +
+              DCOL[i] +
+              '" d="M' +
+              p(R, a0 + g) +
+              " A" +
+              R +
+              " " +
+              R +
+              " 0 " +
+              lg +
+              " 1 " +
+              p(R, a1 - g) +
+              " L" +
+              p(r, a1 - g) +
+              " A" +
+              r +
+              " " +
+              r +
+              " 0 " +
+              lg +
+              " 0 " +
+              p(r, a0 + g) +
+              ' Z"/>';
+            a0 = a1;
+          });
+          return (
+            s +
+            '<text x="110" y="97" text-anchor="middle" style="fill:var(--fg);font:700 18px var(--font-display)">Demo</text><text x="110" y="115" text-anchor="middle" class="ax">share by category</text></svg>'
+          );
+        }
+        function renderShow() {
+          var reg = $("#regionSel").value,
+            cat = $("#catSel").value,
+            v = DEMO[reg];
+          var total = v.reduce(function (a, b) {
+              return a + b;
+            }, 0),
+            best = v.indexOf(Math.max.apply(null, v)),
+            growth = Math.round(((v[11] - v[0]) / v[0]) * 100);
+          $("#showArea").innerHTML =
+            '<div class="kpis"><div class="card kpi"><small>Total units <span class="demo-tag">Demo Data</span></small><strong>' +
+            total +
+            "</strong></div>" +
+            '<div class="card kpi"><small>Monthly average <span class="demo-tag">Demo Data</span></small><strong>' +
+            (total / 12).toFixed(1) +
+            "</strong></div>" +
+            '<div class="card kpi"><small>Best month <span class="demo-tag">Demo Data</span></small><strong>' +
+            MONTHS[best] +
+            "</strong></div>" +
+            '<div class="card kpi"><small>Jan to Dec change <span class="demo-tag">Demo Data</span></small><strong>+' +
+            growth +
+            "%</strong></div></div>" +
+            '<div class="chart-grid"><div class="card chart wide"><h3>Monthly sales index, ' +
+            (reg === "All" ? "all regions" : reg) +
+            ' <span class="demo-tag">Demo Data</span></h3>' +
+            barChart(v) +
+            "</div>" +
+            '<div class="card chart"><h3>Category ' +
+            cat +
+            ' trend <span class="demo-tag">Demo Data</span></h3>' +
+            lineChart(DEMO.cats[cat], "Category " + cat) +
+            "</div>" +
+            '<div class="card chart"><h3>Share by category <span class="demo-tag">Demo Data</span></h3>' +
+            donut(DEMO.shares[reg]) +
+            '<div class="legend">' +
+            DNAMES.map(function (n, i) {
+              return (
+                '<span><i style="background:' +
+                DCOL[i] +
+                '"></i>' +
+                n +
+                "</span>"
+              );
+            }).join("") +
+            "</div></div></div>";
+          wireTips($("#showArea"));
+        }
+        setTimeout(renderShow, reduce ? 0 : 450);
+        $("#regionSel").addEventListener("change", renderShow);
+        $("#catSel").addEventListener("change", renderShow);
 
-  /* ---- Theme ---- */
-  function effective() { return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
-  function paintThemeBtn() {
-    var t = effective(), b = $('#themeBtn');
-    b.innerHTML = svg(t === 'dark' ? 'sun' : 'moon');
-    b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-  try { var saved = localStorage.getItem('ny-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
-  $('#themeBtn').addEventListener('click', function () {
-    var next = effective() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('ny-theme', next); } catch (e) {}
-    paintThemeBtn();
-  });
-  paintThemeBtn();
+        /* ---- Workflow ---- */
+        var FLOW = [
+          [
+            "Raw Data",
+            "raw",
+            "Collect the data and note where it came from, what each column means and how much of it there is.",
+          ],
+          [
+            "Data Cleaning",
+            "clean",
+            "Find and fix missing values, duplicates, wrong data types and inconsistent labels, and keep a record of every change.",
+          ],
+          [
+            "Data Transformation",
+            "trans",
+            "Reshape, join and calculate new fields so the data matches the question being asked.",
+          ],
+          [
+            "Exploratory Analysis",
+            "eda",
+            "Look at summaries, distributions and relationships to find patterns and anything unusual.",
+          ],
+          [
+            "Visualization",
+            "viz",
+            "Pick charts that fit the question and build views that are easy to read.",
+          ],
+          [
+            "Business Insights",
+            "insight",
+            "Explain what the patterns mean in plain language, with the limits of the data stated.",
+          ],
+          [
+            "Decision Making",
+            "decide",
+            "Turn the insights into clear options or recommendations people can act on.",
+          ],
+        ];
+        var fi = 0;
+        function renderFlow() {
+          $("#flow").innerHTML = FLOW.map(function (f, i) {
+            return (
+              '<button class="step" type="button" role="tab" id="st' +
+              i +
+              '" aria-selected="' +
+              (i === fi) +
+              '" data-i="' +
+              i +
+              '"><div class="node">' +
+              svg(f[1]) +
+              "</div><span>" +
+              f[0] +
+              "</span></button>"
+            );
+          }).join("");
+          $("#flowDetail").innerHTML =
+            "<h3>" +
+            (fi + 1) +
+            " of " +
+            FLOW.length +
+            ": " +
+            FLOW[fi][0] +
+            "</h3><p>" +
+            FLOW[fi][2] +
+            "</p>";
+          $("#flowDetail").setAttribute("aria-labelledby", "st" + fi);
+        }
+        $("#flow").addEventListener("click", function (e) {
+          var b = e.target.closest(".step");
+          if (b) {
+            fi = +b.getAttribute("data-i");
+            renderFlow();
+            $("#st" + fi).focus();
+          }
+        });
+        renderFlow();
 
-  /* ---- Nav, progress, scroll spy ---- */
-  var nav = $('#nav'), menuBtn = $('#menuBtn');
-  menuBtn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }); });
-  var prog = $('#progress'), toTop = $('#toTop');
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
-    prog.style.transform = 'scaleX(' + p + ')';
-    toTop.classList.toggle('show', window.scrollY > 600);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  if ('IntersectionObserver' in window) {
-    var links = {}; $$('a', nav).forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { $$('a', nav).forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); }); var a = links[e.target.id]; if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); } } });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'about', 'skills', 'projects', 'showcase', 'workflow', 'education', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
-    var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: .08 });
-    $$('.rv').forEach(function (el) { rv.observe(el); });
-  } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
-
-  /* ---- Rotating tool name ---- */
-  var words = ['Excel', 'SQL', 'Power BI', 'Python'], wi = 0, rotor = $('#rotor');
-  if (!reduce) setInterval(function () {
-    rotor.classList.add('out');
-    setTimeout(function () { wi = (wi + 1) % words.length; rotor.textContent = words[wi]; rotor.classList.remove('out'); }, 300);
-  }, 2400);
-
-  /* ---- Magnetic buttons ---- */
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    $$('.mag').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .15) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25) + 'px)'; });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-    });
-  }
-
-  /* ---- Socials, contact info, resume ---- */
-  function socials(el) {
-    var h = '';
-    h += CONFIG.github ? '<a href="' + CONFIG.github + '" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">' + svg('github') + '</a>' : '<span title="GitHub link not added yet" aria-label="GitHub link not added yet">' + svg('github') + '</span>';
-    h += CONFIG.linkedin ? '<a href="' + CONFIG.linkedin + '" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">' + svg('linkedin') + '</a>' : '<span title="LinkedIn link not added yet">' + svg('linkedin') + '</span>';
-    el.innerHTML = h;
-  }
-  socials($('#heroSocials')); socials($('#footSocials'));
-  $('#emailV').textContent = CONFIG.email; $('#phoneV').textContent = CONFIG.phone;
-  $('#liV').textContent = CONFIG.linkedin ? 'linkedin.com/in/ni30ya2' : 'Not added yet';
-  if (CONFIG.linkedin) $('#liBtn').href = CONFIG.linkedin; else { $('#liBtn').setAttribute('aria-disabled', 'true'); $('#liBtn').textContent = 'Not added'; }
-  $('#ghV').textContent = CONFIG.github ? CONFIG.github.replace(/^https?:\/\//, '') : 'Add your GitHub URL in the site settings';
-  if (CONFIG.github) { $('#ghBtn').href = CONFIG.github; $('#ghBtn').removeAttribute('aria-disabled'); $('#ghBtn').textContent = 'Open'; }
-  $$('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { copyText(CONFIG[b.getAttribute('data-copy')], b, 'Copy'); });
-  });
-  function copyText(text, btn, label) {
-    var done = function (ok) { btn.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { btn.textContent = label; }, 1800); };
-    try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
-  }
-  $$('a[aria-disabled="true"]').forEach(function (a) { a.addEventListener('click', function (e) { if (a.id === 'resumeBtn') e.preventDefault(); }); });
-  if (CONFIG.resumeUrl) {
-    var rb = $('#resumeBtn'); rb.href = CONFIG.resumeUrl; rb.target = '_blank'; rb.rel = 'noopener noreferrer'; rb.removeAttribute('aria-disabled'); rb.textContent = 'Open Resume (Google Drive)';
-    $('#resumeText').textContent = 'My latest resume opens from Google Drive, where it can be viewed or downloaded.';
-    $('#heroResume').href = CONFIG.resumeUrl; $('#heroResume').target = '_blank'; $('#navResume').href = CONFIG.resumeUrl; $('#navResume').target = '_blank';
-  }
-  $('#yr').textContent = new Date().getFullYear();
-
-  /* ---- Skills ---- */
-  var skillState = 'All';
-  function renderSkills() {
-    var cats = ['All'].concat(SKILLS.map(function (s) { return s.cat; }));
-    $('#skillChips').innerHTML = cats.map(function (c) { return '<button class="chip" type="button" data-c="' + c + '" aria-pressed="' + (c === skillState) + '">' + c + '</button>'; }).join('');
-    $('#skillGrid').innerHTML = SKILLS.filter(function (s) { return skillState === 'All' || s.cat === skillState; }).map(function (s) {
-      return '<article class="card skill-card"><header><div class="skill-ico">' + svg(s.ico) + '</div><h3>' + s.cat + '</h3></header><div class="tags">' +
-        s.items.map(function (i) { return '<span class="badge tip" tabindex="0" data-tip="' + i[1] + '">' + i[0] + '</span>'; }).join('') + '</div></article>';
-    }).join('');
-  }
-  $('#skillChips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { skillState = b.getAttribute('data-c'); renderSkills(); } });
-  renderSkills();
-
-  /* ---- Projects ---- */
-  var projState = 'All', FILTERS = ['All Projects', 'Excel', 'SQL', 'Power BI', 'Python', 'Business Analytics'];
-  function thumb(i) {
-    var bars = [[30, 55], [58, 38], [86, 62], [114, 30], [142, 48], [170, 22]];
-    var s = '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder thumbnail for ' + PROJECTS[i].title + '"><g opacity=".9">';
-    bars.forEach(function (b, k) { var h = 20 + ((b[1] + i * 13 + k * 7) % 45); s += '<rect x="' + b[0] + '" y="' + (88 - h) + '" width="16" height="' + h + '" rx="2" fill="' + (k % 2 ? 'var(--blue)' : 'var(--teal)') + '" opacity=".55"/>'; });
-    return s + '</g><line x1="14" y1="88" x2="190" y2="88" stroke="var(--line)"/></svg>';
-  }
-  function renderProjects() {
-    $('#projChips').innerHTML = FILTERS.map(function (f) { var v = f === 'All Projects' ? 'All' : f; return '<button class="chip" type="button" data-f="' + v + '" aria-pressed="' + (v === projState) + '">' + f + '</button>'; }).join('');
-    var list = PROJECTS.map(function (p, i) { return { p: p, i: i }; }).filter(function (o) { return projState === 'All' || o.p.filters.indexOf(projState) > -1; });
-    $('#projGrid').innerHTML = list.length ? list.map(function (o) {
-      return '<article class="card proj"><div class="thumb">' + thumb(o.i) + '<span class="badge ' + (o.p.status === 'Completed' ? 'teal' : 'warn') + '">' + o.p.status + '</span></div><div class="proj-body"><h3>' + o.p.title + '</h3><div class="tags">' +
-        o.p.tools.map(function (t) { return '<span class="badge">' + t + '</span>'; }).join('') + '</div><p>' + o.p.short + '</p><button class="btn sm" type="button" data-open="' + o.p.id + '">View Details</button></div></article>';
-    }).join('') : '<p class="empty">No projects with this tag yet.</p>';
-  }
-  $('#projChips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { projState = b.getAttribute('data-f'); renderProjects(); } });
-  renderProjects();
-
-  /* ---- Project modal ---- */
-  var overlay = $('#overlay'), modal = $('#modal'), lastFocus = null;
-  function openProject(id, fromHash) {
-    var p = PROJECTS.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-    lastFocus = document.activeElement;
-    var todo = function (t) { return '<div class="todo">' + t + '</div>'; };
-    var done = p.status === 'Completed';
-    var sec = function (h, inner) { return '<section><h3>' + h + '</h3>' + inner + '</section>'; };
-    var toolsHtml = sec('Tools used', '<div class="tags">' + p.tools.map(function (t) { return '<span class="badge teal">' + t + '</span>'; }).join('') + '</div><p style="font-size:.85rem">' + (done ? p.toolsNote : 'Planned tools, subject to change.') + '</p>');
-    var inner;
-    if (done) {
-      inner = p.details.map(function (d) { return sec(d[0], '<p>' + d[1] + '</p>'); }).join('') + toolsHtml +
-        sec('Dataset information', todo('Dataset name and source to be added.')) +
-        sec('Dashboard screenshots', '<div class="shot">Screenshots will be added here.</div>') +
-        sec('Links', '<div class="row"><a class="btn sm" href="' + CONFIG.github + '" target="_blank" rel="noopener noreferrer">GitHub profile</a><span class="btn sm" aria-disabled="true">Project file: link not added yet</span></div>');
-    } else {
-      inner = sec('Project overview', '<p>' + p.overview + '</p>') +
-        sec('Business problem', todo('To be added once the project is defined.')) +
-        sec('Dataset information', todo('Dataset name, source and licence to be added. No dataset has been chosen yet.')) + toolsHtml +
-        sec('Data cleaning', todo('Cleaning steps to be documented here.')) +
-        sec('Analysis methodology', todo('Approach to be documented here.')) +
-        sec(p.method, todo('Queries, formulas or code to be added here.')) +
-        sec('Dashboard screenshots', '<div class="shot">Screenshots will appear here after the project is built.</div>') +
-        sec('Key findings', todo('No findings yet. Only verified results will be listed here.')) +
-        sec('Business recommendations', todo('To be added after the analysis is complete.')) +
-        sec('Links', '<div class="row"><span class="btn sm" aria-disabled="true">GitHub repository: not available yet</span><span class="btn sm" aria-disabled="true">Live dashboard: not available yet</span></div>');
-    }
-    modal.innerHTML = '<header><div><span class="badge ' + (done ? 'teal' : 'warn') + '">' + p.status + '</span><h2 id="mTitle" style="margin-top:10px">' + p.title + '</h2></div><button class="iconbtn" type="button" id="mClose" aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="body">' + inner + '</div>';
-    overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-    $('#mClose').addEventListener('click', closeProject); modal.focus();
-    if (!fromHash) { try { location.hash = 'project-' + id; } catch (e) {} }
-  }
-  function closeProject() {
-    if (!overlay.classList.contains('open')) return;
-    overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
-    if (location.hash.indexOf('#project-') === 0) { try { history.replaceState(null, '', '#projects'); } catch (e) { location.hash = 'projects'; } }
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  $('#projGrid').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) openProject(b.getAttribute('data-open')); });
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeProject(); });
-  document.addEventListener('keydown', function (e) {
-    if (!overlay.classList.contains('open')) return;
-    if (e.key === 'Escape') closeProject();
-    if (e.key === 'Tab') {
-      var f = $$('button,[href],[tabindex]:not([tabindex="-1"])', modal); if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-  function fromHash() { if (location.hash.indexOf('#project-') === 0) openProject(location.hash.slice(9), true); else if (overlay.classList.contains('open')) closeProject(); }
-  window.addEventListener('hashchange', fromHash); fromHash();
-
-  /* ---- Demo charts (hand-built SVG) ---- */
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var DEMO = {
-    North: [18, 20, 19, 23, 25, 24, 27, 26, 29, 31, 30, 33],
-    South: [24, 28, 26, 30, 33, 31, 35, 34, 37, 40, 39, 43],
-    shares: { All: [34, 28, 23, 15], North: [38, 27, 21, 14], South: [31, 29, 24, 16] },
-    cats: { A: [12, 14, 13, 16, 18, 17, 20, 19, 22, 24, 23, 26], B: [20, 19, 22, 21, 24, 26, 25, 28, 27, 30, 32, 31], C: [9, 11, 10, 12, 11, 14, 15, 14, 17, 16, 18, 20] }
-  };
-  DEMO.All = DEMO.North.map(function (v, i) { return v + DEMO.South[i]; });
-  var DCOL = ['var(--teal)', 'var(--blue)', 'var(--c3)', 'var(--c4)'], DNAMES = ['Category A', 'Category B', 'Category C', 'Category D'];
-  var tt = $('#tt');
-  function showTip(e, text) { tt.textContent = text; tt.style.opacity = 1; var x = (e.clientX || e.target.getBoundingClientRect().left) + 14, y = (e.clientY || e.target.getBoundingClientRect().top) - 36; tt.style.left = Math.min(x, window.innerWidth - tt.offsetWidth - 8) + 'px'; tt.style.top = Math.max(8, y) + 'px'; }
-  function hideTip() { tt.style.opacity = 0; }
-  function wireTips(scope) {
-    $$('[data-t]', scope).forEach(function (el) {
-      el.addEventListener('pointermove', function (e) { showTip(e, el.getAttribute('data-t')); });
-      el.addEventListener('pointerleave', hideTip);
-      el.addEventListener('focus', function (e) { showTip(e, el.getAttribute('data-t')); });
-      el.addEventListener('blur', hideTip);
-    });
-  }
-  function barChart(vals) {
-    var W = 560, H = 270, L = 38, R = 8, T = 10, B = 28, max = Math.ceil(Math.max.apply(null, vals) / 20) * 20, iw = W - L - R, ih = H - T - B, bw = iw / vals.length;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Demo bar chart of monthly sales index">';
-    for (var t = 0; t <= 4; t++) { var v = max / 4 * t, y = T + ih - ih * (v / max); s += '<line class="grid-l" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
-    vals.forEach(function (v, i) { var h = ih * v / max, x = L + i * bw + bw * .18; s += '<rect class="bar" tabindex="0" data-t="' + MONTHS[i] + ': ' + v + ' units (demo)" x="' + x + '" y="' + (T + ih - h) + '" width="' + (bw * .64) + '" height="' + h + '" rx="3"/><text class="ax" x="' + (L + i * bw + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + MONTHS[i] + '</text>'; });
-    return s + '</svg>';
-  }
-  function lineChart(vals, name) {
-    var W = 560, H = 270, L = 38, R = 14, T = 10, B = 28, max = Math.ceil(Math.max.apply(null, vals) / 10) * 10, iw = W - L - R, ih = H - T - B;
-    var pts = vals.map(function (v, i) { return [L + iw * i / (vals.length - 1), T + ih - ih * v / max]; });
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Demo line chart of ' + name + ' over twelve months">';
-    for (var t = 0; t <= 4; t++) { var v = max / 4 * t, y = T + ih - ih * (v / max); s += '<line class="grid-l" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + Math.round(v) + '</text>'; }
-    s += '<polyline class="line-p" pathLength="1" points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '"/>';
-    pts.forEach(function (p, i) { s += '<circle class="dot" tabindex="0" r="5" cx="' + p[0] + '" cy="' + p[1] + '" data-t="' + MONTHS[i] + ' ' + name + ': ' + vals[i] + ' (demo)"/><text class="ax" x="' + p[0] + '" y="' + (H - 8) + '" text-anchor="middle">' + MONTHS[i] + '</text>'; });
-    return s + '</svg>';
-  }
-  function donut(shares) {
-    var R = 80, r = 52, cx = 110, cy = 100, tot = shares.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2;
-    var s = '<svg viewBox="0 0 220 200" style="max-width:260px;margin:0 auto" role="img" aria-label="Demo donut chart of share by category">';
-    shares.forEach(function (v, i) {
-      var a1 = a0 + 2 * Math.PI * v / tot, lg = a1 - a0 > Math.PI ? 1 : 0, g = .02;
-      var p = function (rad, a) { return (cx + rad * Math.cos(a)).toFixed(2) + ' ' + (cy + rad * Math.sin(a)).toFixed(2); };
-      s += '<path class="seg" tabindex="0" data-t="' + DNAMES[i] + ': ' + Math.round(100 * v / tot) + '% (demo)" fill="' + DCOL[i] + '" d="M' + p(R, a0 + g) + ' A' + R + ' ' + R + ' 0 ' + lg + ' 1 ' + p(R, a1 - g) + ' L' + p(r, a1 - g) + ' A' + r + ' ' + r + ' 0 ' + lg + ' 0 ' + p(r, a0 + g) + ' Z"/>';
-      a0 = a1;
-    });
-    return s + '<text x="110" y="97" text-anchor="middle" style="fill:var(--fg);font:700 18px var(--font-display)">Demo</text><text x="110" y="115" text-anchor="middle" class="ax">share by category</text></svg>';
-  }
-  function renderShow() {
-    var reg = $('#regionSel').value, cat = $('#catSel').value, v = DEMO[reg];
-    var total = v.reduce(function (a, b) { return a + b; }, 0), best = v.indexOf(Math.max.apply(null, v)), growth = Math.round((v[11] - v[0]) / v[0] * 100);
-    $('#showArea').innerHTML =
-      '<div class="kpis"><div class="card kpi"><small>Total units <span class="demo-tag">Demo Data</span></small><strong>' + total + '</strong></div>' +
-      '<div class="card kpi"><small>Monthly average <span class="demo-tag">Demo Data</span></small><strong>' + (total / 12).toFixed(1) + '</strong></div>' +
-      '<div class="card kpi"><small>Best month <span class="demo-tag">Demo Data</span></small><strong>' + MONTHS[best] + '</strong></div>' +
-      '<div class="card kpi"><small>Jan to Dec change <span class="demo-tag">Demo Data</span></small><strong>+' + growth + '%</strong></div></div>' +
-      '<div class="chart-grid"><div class="card chart wide"><h3>Monthly sales index, ' + (reg === 'All' ? 'all regions' : reg) + ' <span class="demo-tag">Demo Data</span></h3>' + barChart(v) + '</div>' +
-      '<div class="card chart"><h3>Category ' + cat + ' trend <span class="demo-tag">Demo Data</span></h3>' + lineChart(DEMO.cats[cat], 'Category ' + cat) + '</div>' +
-      '<div class="card chart"><h3>Share by category <span class="demo-tag">Demo Data</span></h3>' + donut(DEMO.shares[reg]) +
-      '<div class="legend">' + DNAMES.map(function (n, i) { return '<span><i style="background:' + DCOL[i] + '"></i>' + n + '</span>'; }).join('') + '</div></div></div>';
-    wireTips($('#showArea'));
-  }
-  setTimeout(renderShow, reduce ? 0 : 450);
-  $('#regionSel').addEventListener('change', renderShow); $('#catSel').addEventListener('change', renderShow);
-
-  /* ---- Workflow ---- */
-  var FLOW = [
-    ['Raw Data', 'raw', 'Collect the data and note where it came from, what each column means and how much of it there is.'],
-    ['Data Cleaning', 'clean', 'Find and fix missing values, duplicates, wrong data types and inconsistent labels, and keep a record of every change.'],
-    ['Data Transformation', 'trans', 'Reshape, join and calculate new fields so the data matches the question being asked.'],
-    ['Exploratory Analysis', 'eda', 'Look at summaries, distributions and relationships to find patterns and anything unusual.'],
-    ['Visualization', 'viz', 'Pick charts that fit the question and build views that are easy to read.'],
-    ['Business Insights', 'insight', 'Explain what the patterns mean in plain language, with the limits of the data stated.'],
-    ['Decision Making', 'decide', 'Turn the insights into clear options or recommendations people can act on.']
-  ];
-  var fi = 0;
-  function renderFlow() {
-    $('#flow').innerHTML = FLOW.map(function (f, i) { return '<button class="step" type="button" role="tab" id="st' + i + '" aria-selected="' + (i === fi) + '" data-i="' + i + '"><div class="node">' + svg(f[1]) + '</div><span>' + f[0] + '</span></button>'; }).join('');
-    $('#flowDetail').innerHTML = '<h3>' + (fi + 1) + ' of ' + FLOW.length + ': ' + FLOW[fi][0] + '</h3><p>' + FLOW[fi][2] + '</p>';
-    $('#flowDetail').setAttribute('aria-labelledby', 'st' + fi);
-  }
-  $('#flow').addEventListener('click', function (e) { var b = e.target.closest('.step'); if (b) { fi = +b.getAttribute('data-i'); renderFlow(); $('#st' + fi).focus(); } });
-  renderFlow();
-
-  /* ---- Contact form ---- */
-  var form = $('#cform'), status = $('#status');
-  function setErr(id, msg) { var inp = $('#' + id), er = $('#e' + id.slice(1)); er.textContent = msg; if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); return !msg; }
-  function validate() {
-    var n = $('#fName').value.trim(), m = $('#fEmail').value.trim(), s = $('#fSubject').value.trim(), g = $('#fMsg').value.trim();
-    var a = setErr('fName', n.length < 2 ? 'Enter your full name.' : '');
-    var b = setErr('fEmail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? '' : 'Enter a valid email address, like name@example.com.');
-    var c = setErr('fSubject', s.length < 3 ? 'Enter a subject of at least 3 characters.' : '');
-    var d = setErr('fMsg', g.length < 10 ? 'Write a message of at least 10 characters.' : '');
-    return a && b && c && d;
-  }
-  ['fName', 'fEmail', 'fSubject', 'fMsg'].forEach(function (id) { $('#' + id).addEventListener('blur', function () { if (form.dataset.tried) validate(); }); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); form.dataset.tried = '1';
-    if (!validate()) { status.className = 'status show bad'; status.innerHTML = '<strong>Please fix the highlighted fields.</strong>'; var bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); return; }
-    var subject = $('#fSubject').value.trim(), body = 'Hi Nitish,\n\n' + $('#fMsg').value.trim() + '\n\nFrom: ' + $('#fName').value.trim() + ' (' + $('#fEmail').value.trim() + ')';
-    var href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    status.className = 'status show ok';
-    status.innerHTML = '<strong>Draft ready. Nothing has been sent yet.</strong><span class="muted">Send it from your own email app to ' + CONFIG.email + '. Use the button if it works on your device, or copy the draft.</span><pre id="draftTxt"></pre><div class="row"><a class="btn sm primary" href="' + href + '">Open in email app</a><button class="btn sm" type="button" id="copyDraft">Copy draft</button></div>';
-    $('#draftTxt').textContent = 'To: ' + CONFIG.email + '\nSubject: ' + subject + '\n\n' + body;
-    $('#copyDraft').addEventListener('click', function () { copyText('To: ' + CONFIG.email + '\nSubject: ' + subject + '\n\n' + body, $('#copyDraft'), 'Copy draft'); });
-  });
-})();
-</script>
-</body>
+        /* ---- Contact form ---- */
+        var form = $("#cform"),
+          status = $("#status");
+        function setErr(id, msg) {
+          var inp = $("#" + id),
+            er = $("#e" + id.slice(1));
+          er.textContent = msg;
+          if (msg) inp.setAttribute("aria-invalid", "true");
+          else inp.removeAttribute("aria-invalid");
+          return !msg;
+        }
+        function validate() {
+          var n = $("#fName").value.trim(),
+            m = $("#fEmail").value.trim(),
+            s = $("#fSubject").value.trim(),
+            g = $("#fMsg").value.trim();
+          var a = setErr("fName", n.length < 2 ? "Enter your full name." : "");
+          var b = setErr(
+            "fEmail",
+            /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)
+              ? ""
+              : "Enter a valid email address, like name@example.com.",
+          );
+          var c = setErr(
+            "fSubject",
+            s.length < 3 ? "Enter a subject of at least 3 characters." : "",
+          );
+          var d = setErr(
+            "fMsg",
+            g.length < 10 ? "Write a message of at least 10 characters." : "",
+          );
+          return a && b && c && d;
+        }
+        ["fName", "fEmail", "fSubject", "fMsg"].forEach(function (id) {
+          $("#" + id).addEventListener("blur", function () {
+            if (form.dataset.tried) validate();
+          });
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          form.dataset.tried = "1";
+          if (!validate()) {
+            status.className = "status show bad";
+            status.innerHTML =
+              "<strong>Please fix the highlighted fields.</strong>";
+            var bad = $('[aria-invalid="true"]', form);
+            if (bad) bad.focus();
+            return;
+          }
+          var subject = $("#fSubject").value.trim(),
+            body =
+              "Hi Nitish,\n\n" +
+              $("#fMsg").value.trim() +
+              "\n\nFrom: " +
+              $("#fName").value.trim() +
+              " (" +
+              $("#fEmail").value.trim() +
+              ")";
+          var href =
+            "mailto:" +
+            CONFIG.email +
+            "?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(body);
+          status.className = "status show ok";
+          status.innerHTML =
+            '<strong>Draft ready. Nothing has been sent yet.</strong><span class="muted">Send it from your own email app to ' +
+            CONFIG.email +
+            '. Use the button if it works on your device, or copy the draft.</span><pre id="draftTxt"></pre><div class="row"><a class="btn sm primary" href="' +
+            href +
+            '">Open in email app</a><button class="btn sm" type="button" id="copyDraft">Copy draft</button></div>';
+          $("#draftTxt").textContent =
+            "To: " + CONFIG.email + "\nSubject: " + subject + "\n\n" + body;
+          $("#copyDraft").addEventListener("click", function () {
+            copyText(
+              "To: " + CONFIG.email + "\nSubject: " + subject + "\n\n" + body,
+              $("#copyDraft"),
+              "Copy draft",
+            );
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
